@@ -1,0 +1,41 @@
+% Hero: BN-1'e göre kazanç G, akış uzunluğu n'e karşı (veri: figures/data/fig1_*.dat; evidence/scripts/build_evidence.py)
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=0.52\linewidth,
+  xmode=log, log basis x=10,
+  xmin=800, xmax=7600,
+  xtick={1000,3000,6000}, xticklabels={1000,3000,6000},
+  minor x tick num=0,
+  ymin=-0.2, ymax=3.2, ytick={0,1,2,3},
+  xlabel={Stream length $n$ (images per corruption)},
+  ylabel={Gain over BN-1 [error points]},
+  grid=major, grid style={figGri!25},
+  legend style={at={(0.02,0.98)},anchor=north west,font=\scriptsize,draw=figGri!60,fill=white,fill opacity=0.9,text opacity=1,row sep=-1pt},
+  legend cell align=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  every axis plot/.append style={line width=1.1pt},
+  error bars/y dir=both, error bars/y explicit,
+]
+% doğrulama (4 bozulma, 3 seed; çubuk = seed min-maks)
+\addplot[color=figGri, mark=square*, mark size=2.2pt, error bars/error bar style={line width=0.8pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_val_tent.dat};
+\addlegendentry{TENT, validation}
+\addplot[color=figIyi, mark=*, mark size=2.2pt, error bars/error bar style={line width=0.8pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_val_eta.dat};
+\addlegendentry{ETA, validation}
+% test (15 bozulma, n=3000, 3 seed)
+\addplot[only marks, color=figGri, mark=diamond*, mark size=3.6pt, error bars/error bar style={line width=0.8pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_test_tent.dat};
+\addlegendentry{TENT, test}
+\addplot[only marks, color=figIyi, mark=diamond*, mark size=3.6pt, error bars/error bar style={line width=0.8pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_test_eta.dat};
+\addlegendentry{ETA, test}
+% K3 (test, n=1000, eşleşmemiş)
+\addplot[only marks, color=figGri, mark=diamond, mark size=3.6pt]
+  table[x=n, y=g]{\figdatayolu/fig1_k3_tent.dat};
+\addlegendentry{TENT, test, $n{=}1000$ (context, unpaired)}
+\addplot[only marks, color=figIyi, mark=diamond, mark size=3.6pt]
+  table[x=n, y=g]{\figdatayolu/fig1_k3_eta.dat};
+\addlegendentry{EATA, test, $n{=}1000$ (context, unpaired)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\caption{Doğrulama bölgesinde ortalama hata [\%] (3 seed ortalaması $\pm$ std); $n$ bozulma başına görüntü sayısıdır, ``--'' koşulmadı.}\label{tab:dogrulama}
+\footnotesize
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+Yöntem & $n{=}1000$ & $n{=}3000$ & $n{=}6000$ \\
+\midrule
+Source & 42.56 $\pm$ 1.13 & -- & -- \\
+BN-1 & 16.08 $\pm$ 0.41 & 16.10 $\pm$ 0.54 & 16.01 $\pm$ 0.43 \\
+TENT & 15.80 $\pm$ 0.35 & 15.33 $\pm$ 0.56 & 14.76 $\pm$ 0.35 \\
+TENT-2adım & 15.84 $\pm$ 0.37 & -- & -- \\
+EATA & 15.83 $\pm$ 0.32 & -- & -- \\
+ETA & 15.83 $\pm$ 0.32 & 15.17 $\pm$ 0.61 & 14.58 $\pm$ 0.66 \\
+SAR & 16.08 $\pm$ 0.41 & -- & -- \\
+EMA-BN & 38.49 $\pm$ 0.36 & 32.21 $\pm$ 0.21 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}

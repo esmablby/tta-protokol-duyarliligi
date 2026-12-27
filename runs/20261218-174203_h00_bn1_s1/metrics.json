@@ -1,0 +1,10 @@
+{
+ "ortalama_hata_yuzde": 27.5,
+ "n_bozulma": 1,
+ "n_ornek_toplam": 200,
+ "sure_sn": 28.5,
+ "yontem": "norm_test",
+ "seed": 1,
+ "n": 200,
+ "hata_speckle_noise": 27.5
+}

@@ -1,0 +1,66 @@
+\section{Yöntem ve Değerlendirme Protokolü}\label{sec:yontem}
+
+\subsection{Problem tanımı ve gösterim}\label{sec:problem}
+
+Kaynak model $f_{\theta_0}$, temiz CIFAR-10 üzerinde eğitilmiş RobustBench \texttt{Standard} WRN-28-10 ağıdır \cite{zagoruyko_2016_wrn,croce_2021_robustbench}. Test zamanında model etiket görmeden bir görüntü akışı işler. Akış, $K$ bozulma türünün (CIFAR-10-C, şiddet 5 \cite{hendrycks_2019_corruptions}) sabit bir sırayla art arda gelmesinden oluşur: $c_1,\dots,c_K$. Her bozulmadan $n$ görüntü alınır ve görüntüler $B=200$'lük batch'ler hâlinde gelir; bozulma başına $n/B$ batch görülür ($n{=}1000$, $3000$ ve $6000$ için sırasıyla 5, 15 ve 30; tam akış $n{=}10000$ için 50). Kurulum süreklidir (continual): model bozulma sınırlarında sıfırlanmaz ve bozulmanın kimliğini bilmez. Her batch'in tahmini, o batch üzerindeki güncellemeden önce aynı ileri geçişte alınır; hata bu yüzden çevrimiçi bir ölçüdür.
+
+$n$'ye \emph{akış uzunluğu} diyoruz. $n<10000$ olduğunda her bozulmanın 10000 görüntüsünden rastgele bir alt-örneklem çekilir. Seed $s$, rakip deponun rastgele sayı üreteci üzerinden hem bu alt-örneklemi hem akış içi sırayı belirler \cite{dobler_2025_repo}; dolayısıyla bu tasarımda akış uzunluğu ile alt-örneklem büyüklüğü aynı değişkendir. Yöntem $m$'nin $k$. bozulmadaki hata yüzdesi $e_m(c_k;n,s)$ ise ortalama hata
+\begin{equation}
+\bar e_m(n,s)=\frac{1}{K}\sum_{k=1}^{K} e_m(c_k;n,s)
+\label{eq:ortalama}
+\end{equation}
+olarak tanımlanır; her bozulma eşit ağırlık alır.
+
+\subsection{Karşılaştırılan yöntemler}\label{sec:yontemler}
+
+Bütün yöntemler rakip deponun sabitlenmiş sürümünden, CIFAR-10-C yapılandırma dosyalarındaki varsayılan hiperparametrelerle ve kodu değiştirilmeden koşuldu \cite{dobler_2025_repo}. Bu tercih, gözlenen farkların bizim uygulama kararlarımıza değil, yöntemlere ve değerlendirme protokolüne bağlanabilmesi içindir.
+
+İlk grup parametre güncellemez. \textbf{Source}, kaynak modelin eğitimde biriktirdiği BN istatistikleriyle tahmin yapar. \textbf{BN-1}, her BN katmanını yalnız o anki test batch'inin ortalama ve varyansıyla normalleştirir; hiçbir parametre değişmez \cite{schneider_2020_adabn,nado_2020_predbn}. \textbf{EMA-BN}, BN istatistiklerinin üstel hareketli ortalamasını (EMA) kullanır (depodaki \texttt{norm\_ema}): her batch önce eğitim kipinde geçirilip çalışan istatistikler kaynak değerlerden başlayarak 0.1 momentumla güncellenir, ardından aynı batch bu istatistiklerle değerlendirme kipinde tahmin edilir. Zaman sabiti yaklaşık 10 batch olduğundan kısa akışta tahminler önceki bozulmanın istatistiklerini taşır.
+
+İkinci grup entropi tabanlıdır. \textbf{TENT}, BN katmanlarının afin ölçek ve kaydırma parametrelerini tahmin entropisini azaltacak biçimde her batch'te bir adım günceller; normalleştirme BN-1'deki gibi batch istatistikleriyle yapılır \cite{wang_2021_tent}. \textbf{EATA} bu kayba iki bileşen ekler \cite{niu_2022_eata}: düşük entropili ve önceki tahminlerin ortalamasına fazla benzemeyen örnekleri seçip entropilerine göre yeniden ağırlıklayan bir süzgeç ile parametreleri kaynak değerlerine bağlayan, kaynak görüntülerden hesaplanan Fisher ağırlıklı bir düzenleyici. \textbf{ETA}, Fisher düzenleyicisi kapatılmış EATA'dır (deponun \texttt{eta.yaml} ayarı) ve kaynak verisi gerektirmez. \textbf{SAR}, güvenilir örnek süzgecini keskinlik farkında (sharpness-aware) iki adımlı bir güncellemeyle birleştirir; süzülen örneklerin entropisinin EMA'sı 0.2 eşiğinin altına inerse modeli kaynak ağırlıklarına döndürür \cite{niu_2023_sar}.
+
+``Eşit bütçe'' kavramını tek bir sayıya indirgemek yerine her yöntemin batch başına ileri ve geri geçiş sayısını koddan okuduk ve duvar saati süresiyle birlikte raporladık. Kod okuması bir ayrıntıyı açığa çıkardı: EATA ve ETA'daki süzme örnek düzeyindedir. Seçilmeyen örnekler kayıpta maskelenir, geri geçiş yine bütün batch üzerinden yapılır ve güncelleme yalnız batch'teki tüm örnekler süzülürse atlanır. Tablo~\ref{tab:yontemler} bunun sonucunu özetler: TENT, ETA ve EATA batch başına aynı bütçeyi (1 ileri, 1 geri) harcar; aralarındaki fark güncelleme sayısında değil, kayba hangi örneklerin katıldığında ve EATA'nın kaynak verisi isteyen tek seferlik Fisher kurulumundadır. SAR'ın bütçesi bunun iki katıdır, EMA-BN ise geri geçiş yapmadan iki ileri geçiş harcar. Süreler, bazı koşumlarda görülen makine kaynaklı yavaşlamaya karşı seed medyanı alınarak BN-1'e oranla verilir.
+
+\begin{table}[!htbp]
+\caption{Karşılaştırılan yöntemlerin batch başına ileri ve geri geçiş sayısı ile güncellenen nicelikler.}\label{tab:yontemler}
+\footnotesize
+\begin{tabularx}{\textwidth}{lccX}
+\toprule
+Yöntem & İleri & Geri & Güncellenen nicelik / ek bileşen \\
+\midrule
+Source & 1 & 0 & yok (kaynak BN istatistikleri) \\
+BN-1 & 1 & 0 & BN istatistikleri, yalnız mevcut batch'ten \\
+EMA-BN & 2 & 0 & BN çalışan istatistikleri (momentum 0.1) \\
+TENT & 1 & 1 & BN afin parametreleri, entropi kaybı \\
+ETA & 1 & 1 & TENT + örnek süzme ve yeniden ağırlıklama (maske) \\
+EATA & 1 & 1 & ETA + Fisher düzenleyicisi (tek seferlik kaynak verisi kurulumu) \\
+SAR & 2 & 2 & süzme, iki adımlı güncelleme, entropi EMA'sı $<0.2$ ise sıfırlama \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Doğrulama bölgesi ve test kilidi}\label{sec:dogrulama}
+
+Test akışı, rakip deponun 15 bozulmalık sabit sırasıdır (\texttt{gaussian\_noise}'dan \texttt{jpeg\_compression}'a). Doğrulama bölgesi olarak CIFAR-10-C'nin bu akışta bulunmayan dört ek bozulmasını (\texttt{speckle\_noise}, \texttt{gaussian\_blur}, \texttt{spatter}, \texttt{saturate}) aynı şiddet ve aynı sürekli protokolle, $K=4$ alarak kullandık \cite{hendrycks_2019_corruptions}. Hangi kartın açılacağı, hangi $n$'nin deneneceği ve bir manipülasyonun tutulup tutulmayacağı gibi bütün kararlar bu bölgede verildi. Gerekçe test kilididir: test akışında raporlanan sayı, aynı veri üzerinde yapılmış bir seçimin ürünü olmamalıdır. Doğrulama bozulmaları test bozulmalarıyla aynı aileden gelir (\texttt{speckle\_noise} bir gürültü, \texttt{gaussian\_blur} bir bulanıklık türüdür); bölge farklı bir dağılım değil, aynı ailenin ayrılmış bir parçasıdır.
+
+Test akışı iki kez, belgelenmiş amaçlarla kullanıldı. İlki, hipotez kartlarından önceki replikasyon aşamasıdır: Source ve BN-1 tam akışta tek seed ile (seed tam akışta da sırayı ve batch bileşimini değiştirir; BN-1 için etkisinin küçük olması beklenir, ölçülmedi), TENT ve EATA ise $n{=}1000$ ile koşularak kurulumun literatürle uyumu sınandı (Tablo~\ref{tab:replikasyon}); bu koşumlardan hiçbir ayar seçilmedi. Ancak EATA'nın bu aşamadaki sarı sonucu akış uzunluğu sorusunu (H04) doğurdu ve replikasyon kazançları H08'in ön-kayıtlı karşılaştırma noktası oldu. H00 kartında planlanan, test akışında $n{=}1000$ ile eşleştirilmiş Source/BN-1 kontrolü koşulmadı. İkincisi, ayarlar dondurulduktan sonra H08 kartıyla yapılan açılıştır: BN-1, TENT, ETA ve EMA-BN, doğrulamadaki son kartın (H07) ayarlarıyla $n{=}3000$'de koşuldu ve sonuç görüldükten sonra hiçbir ayar değiştirilmedi. SAR ve EATA test akışında yeniden koşulmadı; bu iki yöntem için doğrulamadaki eşitlik bulguları (SAR ile BN-1, ETA ile EATA) esas alındı.
+
+\subsection{Ön-kayıt disiplini}\label{sec:onkayit}
+
+Her deney, koşumdan önce yazılan tek-değişkenli bir hipotez kartıyla başladı; kartlar H00--H08 olarak numaralandı, düzeltme kartları harf eki aldı. Kart ebeveyn varyantı, değişen tek şeyi, beklenen mekanizmayı, ana ölçütü ve yönünü, sayısal bir beklenen etki aralığını, ``görülmemiş kadar iyi'' şüphe eşiğini, bütçeyi ve öldürme kuralını içerir. Üst kısım yazıldıktan sonra değiştirilmez; sonuç tarihli olarak alta eklenir. Bir varsayım yanlış çıkarsa kart düzeltilmez, yeni kart açılır. Örneğin EMA-BN'nin batch başına iki ileri geçiş yaptığı kod okunarak anlaşıldığında ilk kartın (H02) beklentisi yerinde bırakıldı, yeni beklenti H02b ile kayda geçti.
+
+Kartın aralıkları her koşum kuyruğu için makinece okunabilir bir beklenti dosyasına aktarıldı ve üç aşamalı bir kapı uygulandı. Aşama~1 (duman) çok kısa koşumlarla değerlerin sonlu ve tanım aralığında olduğunu, aşama~2 (ön-uçuş) kısa koşumlarla aralık ve süre tahminlerini denetler. Aşama~3 tam koşumlarda beklenen aralığa, şüphe eşiğine, seed'lerin farklı sonuç verip vermediğine ve en az koşum sayısına bakar. Bir aşama ancak önceki kapı geçilirse başlar ve makaledeki bütün sayılar aşama~3 koşumlarından gelir. H08'de aşama~1--2 doğrulama bozulmalarıyla koşuldu; test akışı yalnız aşama~3'te görüldü.
+
+Her karşılaştırma aynı üç seed'le (1, 2, 3) yapıldı. Manipülasyon araması için bir durma kuralı önceden kondu: ardışık iki turda hiçbir kart ebeveynine göre hatayı 0.5 puandan fazla düşürmezse arama biter. Kural ikinci turdan sonra sağlandı. Kazanç eğrisinin üçüncü noktası (H07, $n{=}6000$) ve test açılışı (H08) bundan sonra, yeni manipülasyon olarak değil, karakterizasyon ve karar kartı olarak açıldı. Hesaplama bütçesi önceden 40 CPU-saat ile sınırlandı; kart başına tüketim ve toplamın bu sınırın altında kaldığı Tablo~\ref{tab:butce}'de görülür.
+
+\subsection{Birincil ölçüt ve istatistiksel çözümleme}\label{sec:olcut}
+
+Birincil ölçüt Denklem~\eqref{eq:ortalama}'daki ortalama hatadır (\%). Akış uzunluğunun etkisini ölçmek için her yöntem aynı seed'deki BN-1 koşumuyla eşleştirilir:
+\begin{equation}
+G_m(n,s)=\bar e_{\text{BN-1}}(n,s)-\bar e_m(n,s),\qquad
+G_m(n)=\frac{1}{S}\sum_{s=1}^{S} G_m(n,s),
+\label{eq:kazanc}
+\end{equation}
+burada $S=3$'tür; pozitif $G$, yöntemin BN-1'den daha az hata yaptığını gösterir ve birimi yüzde puanıdır. Referansın BN-1 olmasının iki gerekçesi var. Entropi tabanlı yöntemlerin tümü BN-1'in normalleştirmesini kullandığından $G$, istatistik uyarlamasının ötesinde parametre güncellemesinin katkısını ayırır. Ayrıca BN-1 verilen alt-örneklem için deterministiktir, bu yüzden seed bazında eşleştirme alt-örneklem ve sıra kaynaklı varyansı farktan düşürür. Aynı seed'de SAR ile BN-1'in ve ETA ile EATA'nın her bozulmada aynı hata yüzdesini vermesi, eşleşen koşumların aynı görüntüleri aynı sırayla gördüğüyle de uyumludur.
+
+Belirsizlik, seed farkları üzerinde eşleştirilmiş $t$-testiyle özetlenir: $t=\bar G/(s_G/\sqrt{S})$, serbestlik derecesi $S-1=2$; tablolarda $t_{0.975,2}=4.30$ ile 95\% güven aralığı da verilir. Aynı test, TENT referans alınarak ETA$-$TENT farkına da uygulanır. Çoklu karşılaştırma düzeltmesi birincil analize konmadı; raporlanan $p$-değerleri düzeltmesizdir ve keşifseldir (Holm düzeltmesi Bölüm~\ref{sec:sinirlilik}'te verilir), çünkü üç seed'le testin gücü düşüktür ve normallik varsayımı sınanamaz. Ön-kayıtlı birincil karşılaştırmalar $p$-değerleri değil, H07 ve H08 kartlarındaki $G$ tahmin aralıkları ile test akışında $n{=}3000$ kazancının replikasyondaki eşleşmemiş $n{=}1000$ kazancını aşıp aşmadığıdır; ikincisi zayıf bir çıpadır, çünkü o BN-1 tek seed'dir. Süreler 1000 görüntü başına duvar saati olarak ölçülür.

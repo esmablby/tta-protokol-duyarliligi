@@ -1,0 +1,32 @@
+{
+  "run_id": "20261217-203725_baseline_source_s1",
+  "varyant": "baseline_source",
+  "seed": "1",
+  "etiket": "source n=600",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-baseline",
+  "asama": 2,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "source",
+    "--seed",
+    "1",
+    "--n",
+    "600",
+    "--bozulmalar",
+    "gaussian_noise,defocus_blur,snow,contrast,jpeg_compression",
+    "--out",
+    "<WS>\\runs\\20261217-203725_baseline_source_s1/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-17T20:37:25",
+  "makine": "DESKTOP-6J4QOIV"
+}

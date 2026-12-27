@@ -1,0 +1,32 @@
+{
+  "run_id": "20261223-114550_h05_sar_s1",
+  "varyant": "h05_sar",
+  "seed": "1",
+  "etiket": "sar n=1000 a3",
+  "ebeveyn": null,
+  "hipotez": "H05",
+  "kuyruk": "k4-r2b",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "sar",
+    "--seed",
+    "1",
+    "--n",
+    "1000",
+    "--bozulmalar",
+    "speckle_noise,gaussian_blur,spatter,saturate",
+    "--out",
+    "<WS>\\runs\\20261223-114550_h05_sar_s1/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-23T11:45:50",
+  "makine": "DESKTOP-6J4QOIV"
+}

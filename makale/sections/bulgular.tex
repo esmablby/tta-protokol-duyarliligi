@@ -1,0 +1,37 @@
+\section{Bulgular}\label{sec:bulgular}
+
+\subsection{Doğrulama bölgesinde referans değerler}
+\input{../evidence/tables/tab_dogrulama.tex}
+
+Tablo~\ref{tab:dogrulama} okunurken önce BN-1 satırına bakılmalıdır. BN-1'in hatası akış uzunluğundan neredeyse bağımsızdır: $n{=}1000$, 3000 ve 6000'de sırasıyla 16.08, 16.10 ve 16.01. Dolayısıyla $n$ büyüdükçe $G$'de görülen değişim referanstan değil, yöntemden gelir. TENT'in hatası aynı aralıkta 15.80'den 14.76'ya, ETA'nınki 15.83'ten 14.58'e düşer. Source ile BN-1 arasındaki fark (42.56'ya karşı 16.08) iyileşmenin büyük kısmının yalnız BN istatistiğini güncellemekten geldiğini gösterir; entropi tabanlı yöntemlerin bunun üstüne eklediği kazanç doğrulamada en çok 1.43 puandır. EATA ile ETA aynı değeri (15.83), SAR ile BN-1 de aynı değeri (16.08) verir; bu iki özdeşlik Bölüm~\ref{sec:basarisiz} içinde ele alınır. Tablodaki ``--'' hücreleri koşulmamış ayarlardır: SAR BN-1'e, TENT-2adım da TENT'e göre $n{=}1000$'de kazanç vermediği için kapatıldı, EATA yerine eşdeğeri ETA kullanıldı, Source yalnız referans olarak $n{=}1000$'de, EMA-BN ise $n{=}6000$ kartının kapsamı dışında kaldı.
+
+\subsection{Kazancın akış uzunluğuyla değişimi}
+\input{../evidence/tables/tab_egri.tex}
+
+Doğrulama bölgesinde iki yöntemin kazancı da $n$ ile büyür (Tablo~\ref{tab:egri}, Şekil~\ref{fig:hero}). TENT için $G$, $n{=}1000$'de $+0.28$ ($p{=}0.021$), 3000'de $+0.76$ ($p{<}0.001$) ve 6000'de $+1.25$'tir ($p{=}0.002$). ETA için aynı noktalar $+0.26$ ($p{=}0.036$), $+0.93$ ($p{=}0.003$) ve $+1.43$'tür ($p{=}0.009$). Üç seed farklı $n$'lerde farklı alt-örnekler çektiğinden bunlar eşleştirilmiş yörüngeler değil, bağımsız tekrarlardır; ortalama yine de $n$ ile artar. Dokuz seed düzeyi noktaya uydurulan $G\sim\ln n$ eğimi TENT'te $0.53$ (95\% GA $0.44$--$0.62$), ETA'da $0.65$ puandır ($0.50$--$0.80$). % ev: TREND-val-TENT, TREND-val-ETA $n{=}6000$'e kadar doyum görülmez; daha uzun akış koşulmadığı için doyumun olup olmadığı sınanmamıştır.
+
+Test akışındaki $n{=}3000$ noktası aynı yönü yineler: TENT $+1.88$, ETA $+2.61$ puan. Bu değerler doğrulamadaki $n{=}3000$ kazançlarından büyüktür. Ancak bozulma kümeleri farklı olduğu için bölgeler arası büyüklük karşılaştırılmaz. Replikasyondan gelen $n{=}1000$ test noktaları ($+0.69$ ve $+1.17$) da $n{=}3000$ noktalarının altında kalır. Bu noktalar eşleşmemiştir, çünkü referansları tam akışta tek seed'le ölçülmüş BN-1'dir. Şekil~\ref{fig:hero} bu yüzden onları boş simgeyle gösterir; bu noktalar eğrinin kanıtı değil bağlamdır. Tam akış literatürüyle gerilim Bölüm~\ref{sec:tartisma}'da ele alınır.
+
+ETA ile TENT'i sıralamak için kanıt yetersizdir. ETA$-$TENT farkı doğrulamada $n{=}1000$'de $-0.03$, $n{=}3000$'de $+0.16$ ($p{=}0.040$), $n{=}6000$'de $+0.18$'dir ($p{=}0.430$; bir seed'de negatif). Testte fark $+0.73$ çıkmıştır ($p{=}0.115$). Fark ortalamada ETA lehinedir ama seed'ler arasında tutarlı değildir.
+
+\subsection{Test akışı}
+\input{../evidence/tables/tab_test.tex}
+
+Tablo~\ref{tab:test} test akışının, ayarlar dondurulduktan sonraki açılışını özetler. BN-1 ortalaması (20.55) ön-kayıtlı $[19.5,\,21.5]$ aralığındadır ve tam akıştaki 20.35 değerine yakındır; alt-örnekleme referans düzeyini kaydırmamıştır. TENT hatayı 18.67'ye, ETA 17.94'e indirir. Seed'ler arasındaki mutlak oynama yöntem farkından büyüktür; örneğin TENT seed 2'de 17.67, seed 1'de 20.01 vermiştir. Eşleştirilmiş kazancın standart sapması ise küçüktür (TENT 0.67, ETA 0.26). Demek ki değişkenliğin büyük kısmı, her yöntemin aynı biçimde gördüğü alt-örneklemden gelir. Ön-kayıtlı tahminlerle karşılaştırıldığında TENT kazancı $[+0.8,\,+2.0]$ aralığına düşmüştür. ETA kazancı $[+1.2,\,+2.5]$ aralığının üst sınırını aşmış ama $+3.5$'lik şüphe eşiğine ulaşmamıştır. EMA-BN testte de BN-1'den kötüdür ($G{=}-8.46$, $p{<}0.001$). Doğrulamada BN-1'e indirgenen SAR ile ETA'ya eşdeğer çıkan EATA test akışında yeniden koşulmamıştır; tabloda bu yüzden yer almazlar.
+
+\subsection{Bozulma bazında kazanç}
+\begin{figure}[!htbp]
+\centering
+\input{../figures/fig_bozulma.tex}
+\caption{Test akışında ($n{=}3000$, 3 seed ortalaması) bozulma bazında BN-1'e göre kazanç. Bozulmalar akıştaki sırayla dizilmiştir; pozitif değer yöntemin BN-1'den iyi olduğunu gösterir.}\label{fig:bozulma}
+\end{figure}
+
+\input{../evidence/tables/tab_bozulma.tex}
+
+Kazanç bozulmalara eşit dağılmaz (Şekil~\ref{fig:bozulma}; değerler Tablo~\ref{tab:bozulma} içinde). En büyük iyileşmeler beş bozulmada görülür. \texttt{jpeg\_compression}'da BN-1'in hatası 27.27'dir; TENT bunu 22.36'ya, ETA 21.15'e indirir. Aynı sırayla \texttt{impulse\_noise}'da 36.64'ten 31.89 ve 30.58'e, \texttt{glass\_blur}'da 35.82'den 32.38 ve 31.09'a, \texttt{pixelate}'te 20.26'dan 16.41 ve 15.61'e, \texttt{shot\_noise}'da 26.63'ten 23.62 ve 22.87'ye düşer. \texttt{elastic\_transform} ve \texttt{frost} bunları izler. Kazancın en küçük olduğu yerler ise \texttt{brightness}, \texttt{defocus\_blur}, \texttt{zoom\_blur} ve \texttt{fog}'dur. \texttt{brightness}'ta TENT BN-1'den kötüdür (8.24'e karşı 8.63), ETA ise az farkla iyidir (7.87). \texttt{fog}'da kazanç küçüktür ama sıfır değildir (15.36'ya karşı 14.85 ve 14.23). ETA'nın hatası 15 bozulmanın hepsinde BN-1'in altındadır; TENT'te bu, \texttt{brightness} dışındaki 14 bozulmada geçerlidir. Bunlar seed ortalamalarıdır ve bozulma düzeyinde anlamlılık sınanmamıştır.
+
+Akışın ilk bozulması \texttt{gaussian\_noise} ayrıca dikkat ister. Gürültü ailesinden olmasına karşın hatası yalnız 28.48'den 27.40 ve 27.18'e iner. Oysa ondan hemen sonra gelen \texttt{shot\_noise} ve \texttt{impulse\_noise} en büyük kazançlar arasındadır. Bu desen, uyarlamanın akış boyunca biriktiği açıklamasıyla uyumludur: ilk bozulmada parametreler kaynaktan yeni ayrılmaktadır. Ancak bozulma türü ile akıştaki konum bu düzende birbirinden ayrılamaz; sıra değiştirilmeden bu açıklama sınanamaz.
+
+\subsection{Maliyet}
+Görüntü başına süre BN-1'e oranlandığında TENT 1.90, ETA 1.84 ve EMA-BN 1.67 kat yavaştır (Tablo~\ref{tab:test}, son sütun; BN-1 1000 görüntüde 50.7~s). TENT ve ETA batch başına bir ileri ve bir geri geçiş yapar; EMA-BN ise geri geçiş yapmadan iki ileri geçiş yapar. Doğrulamadaki $n{=}1000$ koşumlarında ETA, EATA sürelerinin 0.68 katında biter, yani Fisher kurulumunun atlanması süreyi 32\% kısaltır. SAR BN-1'in yaklaşık 3.0 katı, TENT-2adım TENT'in yaklaşık 1.6 katı sürer. Ortalama test kazancı en yüksek olan ETA (TENT'ten farkı anlamlı değil), BN-1'in yaklaşık 1.8 katı süreyle elde edilir. SAR ise maliyeti üçe katlayıp kazanç vermez. Oranlar, zaman zaman yavaşlayan bir dizüstü CPU'sunda seed medyanı olarak ölçüldü ve GPU'da farklı olabilir; asıl maliyet karşılaştırması Tablo~\ref{tab:yontemler}'deki geçiş sayılarıdır.
+

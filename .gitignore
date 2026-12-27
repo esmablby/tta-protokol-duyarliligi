@@ -1,0 +1,19 @@
+# veri ve model agirliklari depoda yok (scripts/veri_indir.py ile indirilir)
+data/CIFAR-10-C/
+data/CIFAR-100-C/
+data/cifar-10-batches-py/
+data/cifar-100-python/
+data/ckpt/
+data/*.tar
+data/*.tar.gz
+data/*.progress.json
+env/.venv/
+rakip/
+runs/*/ckpt/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+*.aux
+*.log.tmp

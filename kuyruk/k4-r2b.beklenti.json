@@ -1,0 +1,119 @@
+{
+    "asama":  {
+                  "2":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h05_sar"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h06_tent2"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h04_tent3k"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h04_eta3k"
+                                             },
+                                             {
+                                                 "alt":  1,
+                                                 "ust":  14400,
+                                                 "metrik":  "sure_sn",
+                                                 "tur":  "ikincil_aralik"
+                                             }
+                                         ],
+                            "aciklama":  "ÖN-UÇUŞ n=600, 2 bozulma, seed 1-2"
+                        },
+                  "1":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "ust":  100,
+                                                 "kaynak":  "tanım",
+                                                 "alt":  0,
+                                                 "tur":  "aralik"
+                                             },
+                                             {
+                                                 "n":  4,
+                                                 "tur":  "min_kosum"
+                                             }
+                                         ],
+                            "aciklama":  "DUMAN n=200 speckle"
+                        },
+                  "3":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h05_sar"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h06_tent2"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h04_tent3k"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c val sonuçları (BN-1 16.1, TENT 15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h04_eta3k"
+                                             },
+                                             {
+                                                 "alt":  1,
+                                                 "ust":  14400,
+                                                 "metrik":  "sure_sn",
+                                                 "tur":  "ikincil_aralik"
+                                             },
+                                             {
+                                                 "n":  12,
+                                                 "tur":  "min_kosum"
+                                             }
+                                         ],
+                            "aciklama":  "TAM: 4 varyant × 3 seed"
+                        }
+              },
+    "metrik":  "ortalama_hata_yuzde",
+    "yon":  "min",
+    "_aciklama":  "ÖN-KAYIT (2026-12-23 10:22, koşumdan önce): k4-r2b = H04+H05+H06, 4 doğrulama bozulması, sürekli, şiddet 5, batch 200. Aralıklar kaynaklı değil, geniş tahmin. Test akışı kilitli."
+}

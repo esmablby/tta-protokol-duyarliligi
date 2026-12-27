@@ -1,0 +1,13 @@
+{
+ "ortalama_hata_yuzde": 32.0575,
+ "n_bozulma": 4,
+ "n_ornek_toplam": 12000,
+ "sure_sn": 1236.2,
+ "yontem": "norm_ema",
+ "seed": 2,
+ "n": 3000,
+ "hata_speckle_noise": 35.43,
+ "hata_gaussian_blur": 58.8,
+ "hata_spatter": 25.07,
+ "hata_saturate": 8.93
+}

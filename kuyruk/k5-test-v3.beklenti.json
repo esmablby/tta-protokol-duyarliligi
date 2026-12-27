@@ -1,0 +1,147 @@
+{
+  "metrik": "ortalama_hata_yuzde",
+  "yon": "min",
+  "_aciklama": "ÖN-KAYIT 2026-12-24: k5-test = H08 (test akışı, tek açılış)",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN (doğrulama bozulması)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0,
+          "ust": 100,
+          "kaynak": "tanım"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 4
+        }
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ n=600 (doğrulama)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_bn1",
+          "alt": 8,
+          "ust": 35,
+          "kaynak": "doğrulama bozulmaları, H07/H00 değerleri etrafında geniş"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_tent",
+          "alt": 8,
+          "ust": 35,
+          "kaynak": "doğrulama bozulmaları, H07/H00 değerleri etrafında geniş"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_eta",
+          "alt": 8,
+          "ust": 35,
+          "kaynak": "doğrulama bozulmaları, H07/H00 değerleri etrafında geniş"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_ema",
+          "alt": 8,
+          "ust": 80,
+          "kaynak": "H02c: EMA doğrulamada BN-1+16..22"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "h08_tent",
+          "referans": "h08_bn1",
+          "en_cok": 3.5,
+          "kaynak": "H08 kırmızı bayrak G>3.5"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "h08_eta",
+          "referans": "h08_bn1",
+          "en_cok": 3.5,
+          "kaynak": "H08 kırmızı bayrak G>3.5"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "sure_sn",
+          "alt": 1,
+          "ust": 18000
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM TEST n=3000 × 15 bozulma × 3 seed",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_bn1",
+          "alt": 18,
+          "ust": 23,
+          "kaynak": "K3: BN-1 tam akış 20.35; lit 20.4-20.44; H08 [19.5,21.5] + pay"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_tent",
+          "alt": 16,
+          "ust": 23,
+          "kaynak": "K3 TENT n=1000 19.66; H08 beklentisi BN-1−[0.8,2.0]"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_eta",
+          "alt": 15.5,
+          "ust": 23,
+          "kaynak": "K3 EATA n=1000 19.18; H08 beklentisi BN-1−[1.2,2.5]"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "h08_ema",
+          "alt": 20,
+          "ust": 60,
+          "kaynak": "H08: BN-1+[8,20]; doğrulama H02c +16"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "h08_tent",
+          "referans": "h08_bn1",
+          "en_cok": 3.5,
+          "kaynak": "H08 kırmızı bayrak G>3.5"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "h08_eta",
+          "referans": "h08_bn1",
+          "en_cok": 3.5,
+          "kaynak": "H08 kırmızı bayrak G>3.5"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "sure_sn",
+          "alt": 1,
+          "ust": 18000
+        },
+        {
+          "tur": "min_kosum",
+          "n": 12
+        }
+      ]
+    }
+  }
+}

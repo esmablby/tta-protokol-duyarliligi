@@ -1,0 +1,15 @@
+MODEL:
+  ADAPTATION: bntest
+  ARCH: Standard
+TEST:
+  BATCH_SIZE: 200
+CORRUPTION:
+  DATASET: cifar10_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - defocus_blur
+    - snow
+    - contrast
+    - jpeg_compression

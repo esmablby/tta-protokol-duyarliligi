@@ -1,0 +1,16 @@
+i boz tent eta ema
+1 brightness -0.397 0.370 -0.597
+2 contrast 0.667 1.220 -7.143
+3 defocus-blur 0.223 0.570 -43.867
+4 elastic-transform 1.923 2.743 -8.190
+5 fog 0.503 1.123 -7.967
+6 frost 2.000 2.580 -0.210
+7 gaussian-noise 1.080 1.300 -11.490
+8 glass-blur 3.443 4.733 -6.613
+9 impulse-noise 4.753 6.063 -3.243
+10 jpeg-compression 4.903 6.120 -4.647
+11 motion-blur 0.737 1.280 -8.443
+12 pixelate 3.843 4.643 -15.710
+13 shot-noise 3.010 3.767 0.743
+14 snow 0.923 1.833 -5.740
+15 zoom-blur 0.520 0.777 -3.800

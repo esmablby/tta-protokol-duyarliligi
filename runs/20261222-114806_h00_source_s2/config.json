@@ -1,0 +1,32 @@
+{
+  "run_id": "20261222-114806_h00_source_s2",
+  "varyant": "h00_source",
+  "seed": "2",
+  "etiket": "source n=1000 a3",
+  "ebeveyn": null,
+  "hipotez": "H00",
+  "kuyruk": "k4-r1-v2",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "source",
+    "--seed",
+    "2",
+    "--n",
+    "1000",
+    "--bozulmalar",
+    "speckle_noise,gaussian_blur,spatter,saturate",
+    "--out",
+    "<WS>\\runs\\20261222-114806_h00_source_s2/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-22T11:48:06",
+  "makine": "DESKTOP-6J4QOIV"
+}

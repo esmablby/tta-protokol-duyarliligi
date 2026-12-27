@@ -1,0 +1,27 @@
+\section{Deneysel Kurulum}\label{sec:kurulum}
+
+\subsection{Veri, model ve ayarlar}
+Akış, doğrulama bölgesi, ölçüt ve istatistik tanımları için bkz. Bölüm~\ref{sec:yontem}; bu bölüm onları uygulayan somut kurulumu verir. Veri CIFAR-10-C'nin şiddet 5 düzeyidir \cite{hendrycks_2019_corruptions}. Test akışı 15, doğrulama bölgesi 4 bozulmadır. Kaynak model RobustBench \textit{Standard} WRN-28-10 ağıdır \cite{croce_2021_robustbench,zagoruyko_2016_wrn} (36.48~M parametre). Hazır ağırlıklar ince ayarsız kullanılmış, etiketler yalnız hata hesabında okunmuştur. Alt-örneklem rakip kütüphanenin kendi mekanizmasıyla (\texttt{CORRUPTION.NUM\_EX}, \texttt{RNG\_SEED}) çekilir ve tabakalı değildir. Seed'ler 1--3'tür.
+
+Hiperparametreler kütüphanenin CIFAR-10-C varsayılanlarıdır ve batch boyutu bütün yöntemlerde 200'dür. TENT, EATA ve ETA, öğrenme oranı $10^{-3}$ olan Adam ile batch başına tek adım atar. EATA, Fisher matrisini 2000 kaynak görüntüyle kurar ve düzenleyici ağırlığını 1.0 alır; ETA'da bu ağırlık 0'dır. SAR, SGD ile iki adımlı keskinlik-farkında güncelleme yapar ve sıfırlama eşiği 0.2'dir. EMA-BN'nin momentumu 0.1'dir. TENT-2adım, TENT'ten yalnız batch başına iki adım atmasıyla ayrılır.
+
+\subsection{Donanım, yazılım ve rakip kod}
+Koşumlar dört çekirdekli bir dizüstü CPU'da, GPU olmadan yapılmıştır (Python 3.12, PyTorch 2.2.1 CPU, robustbench 1.1, timm 0.9.16). Rakip kod \cite{dobler_2025_repo} \texttt{8b2ed63255d906b6b0afaefc6ae630b9ec4bdaa1} commit'ine sabitlenmiş, kaynak dosyalarına dokunulmamıştır. Bu commit'te \texttt{get\_source\_loader} zorunlu bir \texttt{use\_clip} argümanı ister. EATA dahil bazı yöntemler onu eski imzayla çağırdığı için koşum \texttt{TypeError} ile durur. Başlatıcı betik, yöntemler içe aktarılmadan önce işlevi sarmalar ve argüman yoksa \texttt{use\_clip=False} ekler. Bu, CLIP dışı modellerin zaten kullandığı değerdir; veri, model ve ayarlar değişmez.
+
+Kütüphanenin kıyas protokolünden sapmalar:
+\begin{itemize}
+\item CUDA yerine CPU; kayan nokta sonuçları GPU ile bit düzeyinde aynı olmayabilir.
+\item TENT, ETA ve EMA-BN en çok $n{=}6000$ ile koşuldu; tam akış yalnız replikasyonda, Source ve BN-1 için tek seed'le kullanıldı (seed tam akışta da sırayı ve batch bileşimini değiştirir).
+\item Kütüphane kıyası beş koşum ortalamasıdır; burada üç seed kullanıldı.
+\item \texttt{use\_clip} çalışma-zamanı sarmalayıcısı.
+\item Test akışında bulunmayan dört bozulmalık doğrulama bölgesi.
+\item Yalnız varsayılan bozulma sırası; sıra etkisi ölçülmedi.
+\item Bazı koşumlar makine yavaşlamasıyla yaklaşık iki kat uzadı (neden doğrulanmadı); hatalar etkilenmedi, süreler bu yüzden medyanla verildi.
+\end{itemize}
+
+\subsection{Baseline replikasyonu}
+\input{../evidence/tables/tab_replikasyon.tex}
+
+Tablo~\ref{tab:replikasyon}'e göre tam akışta Source 43.51 ve BN-1 20.35, literatür değerlerinin (Source 43.5, BN-1 20.4--20.44) $\pm0.10$ toleransı içindedir \cite{wang_2022_cotta,marsden_2024_roid,yu_2023_ttabench,majumdar_2026_condition}. Bu tolerans, literatürün bir ondalığa yuvarlanmasını ve CPU/GPU farkını karşılar. TENT, $n{=}1000$ ile 19.66 vererek bildirilen yüksek varyans nedeniyle geniş tutulan bandın içinde kalmıştır. EATA'nın 19.18 değeri literatür aralığının (17.9--18.5) $\pm0.5$ toleransı dışında, iki kat tolerans içindedir; sarı olarak işaretlenmiş ve bilinerek kabul edilmiştir. Literatür sütunu yayımlanmış tablolardan alınmıştır, bizim koşullarımızda üretilmemiştir; EATA aralığının üst ucu sürekli olmayan bir ayarda ve batch 64 ile raporlanmıştır \cite{yu_2023_ttabench}. Satırlar eşleştirilmiş değildir, çünkü Source ve BN-1 tam akışla, TENT ve EATA alt-örneklemle ölçülmüştür.
+
+O aşamada sapma için önerilen açıklama şuydu: alt-örnekleme bozulma başına batch sayısını azaltır, henüz uyum sağlamamış erken batch'lerin payı artar ve hata BN-1'e yaklaşır. Bu açıklama doğrulanmadı, ama sonraki kartlarla uyumludur. Kazanç $n$ ile büyüdü ve ETA'nın $n{=}3000$ test hatası (17.94) literatürdeki EATA aralığına girdi (Bölüm~\ref{sec:bulgular}). EATA test akışında yeniden koşulmadığı ve ETA ile eşdeğerliği yalnız doğrulamada gösterildiği için bu bir kanıt sayılmaz.

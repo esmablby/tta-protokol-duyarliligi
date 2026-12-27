@@ -1,0 +1,46 @@
+% Graphical abstract (PRL): >= 1328 px wide, longest side horizontal, readable at 13 cm.
+% Vector PDF; PNG is rendered from it at 300 dpi. Data: ../figures/data (same files as Fig. 1).
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{figIyi}{RGB}{0,84,159}
+\definecolor{figGri}{RGB}{120,120,120}
+\newcommand{\figdatayolu}{../figures/data}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm, height=5.6cm,
+  title={\bfseries TTA gain over BN-1 grows with stream length (CIFAR-10-C, WRN-28-10, CPU)},
+  title style={font=\small, yshift=-1pt},
+  xmode=log, log basis x=10,
+  xmin=800, xmax=7600,
+  xtick={1000,3000,6000}, xticklabels={1000,3000,6000},
+  minor x tick num=0,
+  ymin=-0.2, ymax=3.4, ytick={0,1,2,3},
+  xlabel={Stream length $n$ (images per corruption)},
+  ylabel={Gain $G$ over BN-1 [points]},
+  grid=major, grid style={figGri!25},
+  legend style={at={(0.02,0.80)},anchor=north west,font=\scriptsize,draw=figGri!60,fill=white,row sep=-1pt},
+  legend cell align=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  every axis plot/.append style={line width=1.3pt},
+  error bars/y dir=both, error bars/y explicit,
+]
+\addplot[color=figGri, mark=square*, mark size=2.6pt, error bars/error bar style={line width=0.9pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_val_tent.dat};
+\addlegendentry{TENT, validation}
+\addplot[color=figIyi, mark=*, mark size=2.6pt, error bars/error bar style={line width=0.9pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_val_eta.dat};
+\addlegendentry{ETA, validation}
+\addplot[only marks, color=figGri, mark=diamond*, mark size=4pt, error bars/error bar style={line width=0.9pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_test_tent.dat};
+\addlegendentry{TENT, test ($n{=}3000$)}
+\addplot[only marks, color=figIyi, mark=diamond*, mark size=4pt, error bars/error bar style={line width=0.9pt}]
+  table[x=n, y=gmu, y error plus expr=\thisrow{gmax}-\thisrow{gmu}, y error minus expr=\thisrow{gmu}-\thisrow{gmin}]{\figdatayolu/fig1_test_eta.dat};
+\addlegendentry{ETA, test ($n{=}3000$)}
+\end{axis}
+\end{tikzpicture}
+\end{document}

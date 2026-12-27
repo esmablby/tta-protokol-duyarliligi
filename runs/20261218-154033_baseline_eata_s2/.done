@@ -1,0 +1,30 @@
+{
+  "rc": 0,
+  "sure_sn": 1780.7,
+  "bitis": "2026-12-18T16:10:14",
+  "metrics_var": true,
+  "metrics": {
+    "ortalama_hata_yuzde": 18.7533,
+    "n_bozulma": 15,
+    "n_ornek_toplam": 15000,
+    "sure_sn": 1780.6,
+    "yontem": "eata",
+    "seed": 2,
+    "n": 1000,
+    "hata_gaussian_noise": 28.4,
+    "hata_shot_noise": 23.3,
+    "hata_impulse_noise": 32.7,
+    "hata_defocus_blur": 12.0,
+    "hata_glass_blur": 33.5,
+    "hata_motion_blur": 12.6,
+    "hata_zoom_blur": 10.7,
+    "hata_snow": 15.8,
+    "hata_frost": 15.9,
+    "hata_fog": 15.4,
+    "hata_brightness": 8.3,
+    "hata_contrast": 12.0,
+    "hata_elastic_transform": 21.3,
+    "hata_pixelate": 17.2,
+    "hata_jpeg_compression": 22.2
+  }
+}

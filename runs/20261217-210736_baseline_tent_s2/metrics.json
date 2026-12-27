@@ -1,0 +1,14 @@
+{
+ "ortalama_hata_yuzde": 18.866,
+ "n_bozulma": 5,
+ "n_ornek_toplam": 3000,
+ "sure_sn": 357.9,
+ "yontem": "tent",
+ "seed": 2,
+ "n": 600,
+ "hata_gaussian_noise": 28.0,
+ "hata_defocus_blur": 13.83,
+ "hata_snow": 15.33,
+ "hata_contrast": 12.5,
+ "hata_jpeg_compression": 24.67
+}

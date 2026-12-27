@@ -1,0 +1,2 @@
+# 2026-12-27T10:11:58 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\fisher_tani_kos.py' --kok '<WS>' --seed 1 --n 1000 --bozulmalar speckle_noise,gaussian_blur,spatter,saturate --out '<WS>\runs\20261227-101158_h09_fisher_tani_s1/metrics.json'
+{"ortalama_hata_yuzde": 16.175, "n_batch": 20, "oran_l2_maks": 5.460323109218734e-07, "ewc_loss_maks": 2.9536733947566063e-08}

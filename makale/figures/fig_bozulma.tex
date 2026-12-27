@@ -1,0 +1,18 @@
+% Bozulma bazında kazanç (test, n=3000): BN-1 - yöntem
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=4.2pt, width=\linewidth, height=0.5\linewidth,
+  symbolic x coords={gaussian-noise,shot-noise,impulse-noise,defocus-blur,glass-blur,motion-blur,zoom-blur,snow,frost,fog,brightness,contrast,elastic-transform,pixelate,jpeg-compression},
+  xtick=data, x tick label style={rotate=90,anchor=east,font=\scriptsize},
+  ylabel={Gain over BN-1 [error points]}, ylabel style={font=\footnotesize},
+  ymin=-1, ymax=6, enlarge x limits=0.05,
+  ymajorgrids, grid style={figGri!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=figGri!60},
+  tick label style={font=\scriptsize},
+]
+\addplot[fill=figGri, draw=figGri] table[x=boz, y=tent]{\figdatayolu/fig2_bozulma.dat};
+\addlegendentry{TENT}
+\addplot[fill=figIyi, draw=figIyi] table[x=boz, y=eta]{\figdatayolu/fig2_bozulma.dat};
+\addlegendentry{ETA}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+{
+  "zaman": "2026-12-17T19:33:07",
+  "makine": "DESKTOP-6J4QOIV",
+  "os": "Windows 11 (AMD64)",
+  "python": "3.13.0",
+  "python_yolu": "<HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "gpu": {
+    "nvidia_smi": false,
+    "gpular": [],
+    "surucu": null,
+    "cuda_surucu": null
+  },
+  "torch": {
+    "kurulu": true,
+    "surum": "2.15.0+cpu",
+    "cuda_derlenmis": null,
+    "cuda_kullanilabilir": false,
+    "mps": false
+  },
+  "kaynak": {
+    "ram_gb": 31.7,
+    "disk_bos_gb": 318.9
+  },
+  "paketler": {
+    "torch": "2.15.0+cpu"
+  },
+  "araclar": {
+    "git": false,
+    "uv": false,
+    "conda": false,
+    "pip": true,
+    "ssh": true,
+    "nvcc": false,
+    "docker": false
+  },
+  "karar": {
+    "cikis_kodu": 10,
+    "ozet": "GPU YOK — bu makinede yalnız CPU-uygun konular (konu_sec.py list --gpu-yok); GPU isteyen konu için hesaplama-hedefi.md menüsü (C uzak / D Colab / E konu değiştir)"
+  }
+}

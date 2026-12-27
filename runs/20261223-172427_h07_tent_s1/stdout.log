@@ -1,0 +1,1 @@
+# 2026-12-23T17:24:27 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\rakip_kos.py' --kok '<WS>' --yontem tent --seed 1 --n 6000 --bozulmalar speckle_noise,gaussian_blur,spatter,saturate --out '<WS>\runs\20261223-172427_h07_tent_s1/metrics.json'

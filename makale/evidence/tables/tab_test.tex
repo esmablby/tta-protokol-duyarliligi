@@ -1,0 +1,14 @@
+\begin{table}[!htbp]
+\caption{Test akışında hata [\%] ($n{=}3000$), BN-1'e göre kazanç $G$ ve süre oranı (seed medyanı). Renk: BN-1'e göre $p{<}0.05$ iyi (mavi) ya da kötü (kırmızı); ETA ile TENT ayrışmaz.}\label{tab:test}
+\footnotesize
+\begin{tabularx}{\textwidth}{lrrrXXrr}
+\toprule
+Yöntem & s1 & s2 & s3 & Ort. $\pm$ std & $G$ [puan] & $p$ & Süre oranı \\
+\midrule
+BN-1 & 21.11 & 19.87 & 20.65 & \mbox{20.55 $\pm$ 0.63} & \mbox{--} & -- & 1.00 \\
+TENT & 20.01 & 17.67 & 18.33 & \mbox{18.67 $\pm$ 1.20} & \mbox{\iyi{+1.88 $\pm$ 0.67}} & $0.040$ & 1.90 \\
+ETA & 18.77 & 17.01 & 18.03 & \mbox{17.94 $\pm$ 0.89} & \mbox{\iyi{+2.61 $\pm$ 0.26}} & $0.003$ & 1.84 \\
+EMA-BN & 29.48 & 28.43 & 29.11 & \mbox{29.01 $\pm$ 0.53} & \mbox{\kotu{-8.46 $\pm$ 0.10}} & $<0.001$ & 1.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}

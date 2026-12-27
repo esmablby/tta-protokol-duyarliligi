@@ -1,0 +1,30 @@
+\section{Deney Kaydı}\label{sec:deneykaydi}
+
+\subsection{Kartlar ve kararlar}
+Kart yapısı ve kapı disiplini Bölüm~\ref{sec:onkayit} içinde tanımlanmıştır. Replikasyondan sonra açılan her kart tek bir değişkeni değiştirir; kartlar ve verilen kararlar şunlardır:
+\begin{itemize}
+\item \textbf{H00}: doğrulama referansı (Source, BN-1, TENT, EATA; $n{=}1000$). Sonraki kartların karşılaştırma noktası olarak tutuldu.
+\item \textbf{H01}: EATA'dan ETA'ya geçiş (Fisher ağırlığı 0). Tutuldu; ETA sonraki kartlarda EATA'nın yerini aldı.
+\item \textbf{H02, H02b, H02c}: BN-1'den EMA-BN'ye geçiş, $n{=}1000$ ve $3000$. İlk beklenti rakip kod okununca düzeltildi; sonuç bulgu olarak tutuldu.
+\item \textbf{H03}: TENT'in güncelleme sayısını EATA'nınkine eşleme. Ön-koşul yanlış çıktığı için koşulmadan kapatıldı.
+\item \textbf{H04}: TENT ve ETA için $n$'yi 1000'den 3000'e çıkarma. Tahmin tutmadı; bulgu olarak tutuldu.
+\item \textbf{H05}: TENT'ten SAR'a geçiş. SAR BN-1'e indirgendiği için öldürüldü.
+\item \textbf{H06}: TENT'te batch başına iki adım. Kazanç getirmediği için öldürüldü.
+\item \textbf{H07}: $n{=}6000$ noktası (BN-1, TENT, ETA). Bulgu olarak tutuldu.
+\item \textbf{H08}: ayarlar dondurulduktan sonra test akışının açılışı, $n{=}3000$ (BN-1, TENT, ETA, EMA-BN). Karar kartı.
+\item \textbf{H09}: ETA ile EATA'nın özdeşliğinin nedenini ölçen tanı koşumu (EATA, ölçüm kancalı, seed~1, $n{=}1000$). Kuyruksuz tek koşum olarak, karar (çıkış B) verildikten sonra çalıştırıldı; yöntem iddiası değil, mekanizma ölçümüdür.
+\end{itemize}
+Başarısız ya da tahmini tutmayan kartların ayrıntısı Bölüm~\ref{sec:basarisiz} içindedir.
+
+\subsection{Koşum şeması ve kesintiler}
+Her koşum, rakip kütüphanenin \texttt{test\_time.py} betiğinin yöntem yapılandırması ve komut satırı seçenekleriyle ($n$, seed, bozulma listesi) bir kez çağrılmasıdır. Köprü betik, günlükten bozulma başına hataları okuyup bir metrik dosyası yazar ve koşumu bir \texttt{.done} damgasıyla kapatır. Koşumlar, kartın aralıklarını taşıyan bir beklenti dosyası olan kuyruklar hâlinde yürütülmüştür. Duman ve ön-uçuş aşamalarındaki ($n{\le}600$) sayılar makaleye girmez; makaledeki bütün sayılar tam koşumlardan (aşama~3) gelir (Bölüm~\ref{sec:onkayit}).
+
+Kuyruklar deney süresince dört kez yazarların isteğiyle durdurulmuştur; bunların ikisi test akışı aşamasındadır. Durdurma anında yarıda kalan koşum damgasız kalmış ve 96 dönüş koduyla yetim olarak işaretlenmiştir. Yetim koşumların hiçbir değeri kullanılmamıştır; aynı koşum, kaldığı yerden devam eden kuyrukta baştan yeniden koşulmuştur. Bazı koşumlar makine yavaşlaması nedeniyle yaklaşık iki kat uzamıştır; metrikleri normal aralıkta kaldığı için tutulmuş, süre karşılaştırmalarında medyan kullanılmıştır.
+
+\subsection{Bütçe}
+\input{../evidence/tables/tab_butce.tex}
+
+Tablo~\ref{tab:butce}, damgalı 143 koşumun toplam 37.3 CPU-saatini kartlara dağıtır; toplam, önceden konan 40 CPU-saatlik sınırın altında kalmıştır (Bölüm~\ref{sec:onkayit}). Bütçenin en büyük payını test akışı (H08, 13.7 CPU-saat) alır. Onu replikasyon (7.3) ve $n{=}6000$ eğrisi (H07, 6.7) izler; yöntem manipülasyonlarının (H01, H05, H06) her biri yaklaşık 1.1 CPU-saat ya da daha azdır. Bütçenin çoğu yöntem aramaya değil, akış uzunluğunun ölçülmesine harcanmıştır. Yetim koşumlar süre kaydı taşımadığı için tabloda yer almaz.
+
+\subsection{Tahmin karnesi}
+Ön-kayıtlı beklentilerin sonuçları şöyledir. Tutanlar: H07'de TENT ($+1.25$; beklenti $[+0.7,+1.4]$) ve ETA ($+1.43$; $[+1.0,+1.8]$) aralıkların içinde kaldı. H08'de BN-1 hatası (20.55; $[19.5,21.5]$), TENT kazancı ($+1.88$; $[+0.8,+2.0]$) ve EMA-BN'nin BN-1'den 8.46 puan kötü olması (beklenti: 8--20 puan) tuttu. Sınırda kalan: ETA kazancı ($+2.61$) beklenen üst sınırı ($+2.5$) küçük bir farkla aştı ve $+3.5$'lik şüphe eşiğinin altında kaldı. Tutmayanlar: H04'te iki kazanç tahmini de ıskalandı, yalnız ETA'nın TENT'ten en az 0.1 puan iyi olacağı öngörüsü tuttu; H02, H02c, H05 ve H06'da yön ya da büyüklük kısmen tutmadı, H05 ve H06'da süre tahminleri de tutmadı. Bu kartların ayrıntıları Tablo~\ref{tab:basarisiz} içindedir. Kartlar sonuçtan sonra düzeltilmedi, kaçırılan tahminler olduğu gibi raporlandı. % ev: ONKAYIT-H07-ETA-G6000, ONKAYIT-H07-TENT-G6000, ONKAYIT-H08-BN1-hata, ONKAYIT-H08-TENT-G3000, ONKAYIT-H08-ETA-G3000, ONKAYIT-H08-EMA-fark, ONKAYIT-H08-kirmizi-bayrak

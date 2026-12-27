@@ -1,0 +1,79 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,babel}
+\usepackage{placeins}
+\usepackage[title]{appendix}
+\usepackage{xurl}
+\let\burl\url
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\definecolor{iyiRenk}{RGB}{0,84,159}
+\definecolor{kotuRenk}{RGB}{178,24,43}
+\newcommand{\iyi}[1]{\textcolor{iyiRenk}{\textbf{#1}}}
+\newcommand{\kotu}[1]{\textcolor{kotuRenk}{\textit{#1}}}
+
+\definecolor{figIyi}{RGB}{0,84,159}
+\definecolor{figKotu}{RGB}{178,24,43}
+\definecolor{figGri}{RGB}{120,120,120}
+\newcommand{\figdatayolu}{../figures/data}
+
+\renewcommand{\keywordname}{Anahtar Kelimeler}
+
+\raggedbottom
+
+\begin{document}
+
+\title[TTA Kazancı ve Akış Uzunluğu]{Test-Time Adaptation Kazancı Akış Uzunluğuna Bağlıdır: CIFAR-10-C'de Ön-Kayıtlı Bir Duyarlılık Analizi}
+
+\author*[1]{\fnm{Esmanur} \sur{BALIBEY}}\email{250801013@ostimteknik.edu.tr}
+\author[1]{\fnm{İlker} \sur{YONCACI}}
+\affil*[1]{\orgname{Ostim Technical University},
+  \orgaddress{\street{OSTİM, 100. Yıl Bulvarı, 55/F}, \postcode{06374},
+  \city{Yenimahalle}, \state{Ankara}, \country{Türkiye}}}
+
+\abstract{\input{../sections/ozet.tex}}
+
+\keywords{Test-time adaptation, Dağılım kayması, Akış uzunluğu, Değerlendirme protokolü, TENT, EATA, CIFAR-10-C}
+
+\maketitle
+
+\input{../sections/giris.tex}
+\input{../sections/ilgili-calismalar.tex}
+\input{../sections/yontem.tex}
+\input{../sections/deneysel-kurulum.tex}
+\input{../sections/bulgular.tex}
+\input{../sections/deney-kaydi.tex}
+\input{../sections/basarisiz-denemeler.tex}
+\input{../sections/tartisma.tex}
+\input{../sections/sonuc.tex}
+
+\backmatter
+
+\bmhead{Teşekkür}
+Yok.
+
+\section*{Beyanlar}
+
+\begin{itemize}
+\item \textbf{Fon desteği:} Bu çalışma için fon desteği beyan edilmemiştir.
+\item \textbf{Çıkar çatışması:} Beyan edilmiş bir çıkar çatışması yoktur. \textbf{[Yazarlar onaylayacak]}
+\item \textbf{Etik onay ve katılım onayı:} Uygulanamaz. Çalışma insan katılımcı, hayvan deneyi ya da kişisel veri toplama içermez; yalnız kamuya açık, önceden yayımlanmış bir görüntü veri setini (CIFAR-10-C) ve önceden eğitilmiş bir modeli kullanır.
+\item \textbf{Veri erişilebilirliği:} CIFAR-10-C kamuya açıktır~\cite{hendrycks_2019_corruptions}; kullanılan önceden eğitilmiş model RobustBench'ten alınmıştır~\cite{croce_2021_robustbench}. Koşum kayıtları (\texttt{metrics.json}, damga dosyaları) ve kanıt defteri istek üzerine sorumlu yazardan temin edilebilir; kabulden sonra herkese açık bir depoda paylaşılması planlanmıştır. \textbf{[Depo bağlantısı: dergi seçiminden sonra]}
+\item \textbf{Kod erişilebilirliği:} Karşılaştırma, rakip kütüphanenin değiştirilmemiş koduyla~\cite{dobler_2025_repo} yürütülmüştür; koşum sarmalayıcıları, ön-kayıtlı hipotez kartları, kuyruk ve beklenti dosyaları ile tablo/figür üretim betikleri istek üzerine temin edilebilir ve kabulden sonra paylaşılacaktır.
+\item \textbf{Yazar katkıları:} İ. Yoncacı çalışmayı tasarladı; E. Balıbey deneyleri yürüttü, analizleri yaptı ve metni yazdı. İ. Yoncacı çalışmaya danışmanlık yaptı ve metni eleştirel olarak gözden geçirdi. Tüm yazarlar son metni okuyup onayladı.
+\item \textbf{Yapay zekâ beyanı:} Bu makalenin hazırlanmasında; dil ve anlatım bütünlüğünün iyileştirilmesi amacıyla yapay zekâ araçlarından sınırlı destek alınmıştır. Çalışmaya ait kodların oluşturulmasında yapay zekâ araçlarından yardım alınmış olmakla birlikte, tüm kodlar yazarlar tarafından geliştirilip uyarlanmış ve tamamı yazarlar tarafından doğrulanarak onaylanmıştır. Çalışmanın bilimsel içeriği, analizi ve özgün katkısı tamamen yazarlara aittir; yazarlar içeriğin tüm sorumluluğunu üstlenir.
+\end{itemize}
+\bibliography{references}
+
+\end{document}

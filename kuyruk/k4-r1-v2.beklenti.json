@@ -1,0 +1,126 @@
+{
+  "asama": {
+    "2": {
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "ust": 70,
+          "kaynak": "TAHMİN: gürültü grubu K3'te 66-73 %, bulanıklık 35-54 %; iki bozulmalı alt-küme, n=600",
+          "alt": 25,
+          "tur": "aralik",
+          "varyant": "h00_source"
+        },
+        {
+          "ust": 35,
+          "kaynak": "TAHMİN: K3 BN-1 gürültü 26-36 %, bulanıklık 12-35 %",
+          "alt": 8,
+          "tur": "aralik",
+          "varyant": "h00_bn1"
+        },
+        {
+          "referans": "h00_source",
+          "en_az": 8,
+          "tur": "yon_vs",
+          "beklenen": "+",
+          "varyant": "h00_bn1"
+        },
+        {
+          "referans": "h00_bn1",
+          "kaynak": "K3: TENT/EATA kazancı BN-1'e göre ≤ ~5.5 puan",
+          "en_cok": 8,
+          "tur": "tavan",
+          "varyant": "h00_tent"
+        },
+        {
+          "referans": "h00_bn1",
+          "kaynak": "K3",
+          "en_cok": 8,
+          "tur": "tavan",
+          "varyant": "h00_eata"
+        },
+        {
+          "referans": "h00_bn1",
+          "kaynak": "K3 (EATA ailesi)",
+          "en_cok": 8,
+          "tur": "tavan",
+          "varyant": "h01_eta"
+        },
+        {
+          "referans": "h00_bn1",
+          "kaynak": "H02b: EMA'nın BN-1'den iyi olması beklenmiyor; >3 puan iyi → akış/yükleme şüphesi",
+          "en_cok": 3,
+          "tur": "tavan",
+          "varyant": "h02_bnema"
+        },
+        {
+          "en_cok": 8,
+          "tur": "sure_orani",
+          "referans": "h00_source"
+        },
+        {
+          "alt": 1,
+          "ust": 14400,
+          "metrik": "sure_sn",
+          "tur": "ikincil_aralik"
+        }
+      ],
+      "aciklama": "ÖN-UÇUŞ — 6 yöntem, speckle_noise+gaussian_blur, n=600, seed 1-2"
+    },
+    "1": {
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "ust": 100,
+          "kaynak": "hata yüzdesi tanımı",
+          "alt": 0,
+          "tur": "aralik"
+        },
+        {
+          "n": 6,
+          "tur": "min_kosum"
+        }
+      ],
+      "aciklama": "DUMAN — 6 yöntem, speckle_noise yükleniyor mu (n=200, seed 1)"
+    },
+    "3": {
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "n": 18,
+          "tur": "min_kosum"
+        },
+        {
+          "ust": 35,
+          "kaynak": "TAHMİN, aşama 2 ile aynı",
+          "alt": 8,
+          "tur": "aralik",
+          "varyant": "h00_bn1"
+        },
+        {
+          "referans": "h00_eata",
+          "kaynak": "H01: ETA, EATA'dan >1.5 puan İYİ olması KIRMIZI BAYRAK (H01 eşiği 0.5; mekanik kapıda geniş)",
+          "en_cok": 1.5,
+          "tur": "tavan",
+          "varyant": "h01_eta"
+        }
+      ],
+      "aciklama": "TAM — 6 yöntem × 3 seed, 4 doğrulama bozulması, n=1000; mekanik kurallar (+ hata yüzdesi dolaylı sağduyu aralığı)"
+    }
+  },
+  "metrik": "ortalama_hata_yuzde",
+  "yon": "min",
+  "_aciklama": "ÖN-KAYIT (2026-12-18 17:41, koşumdan önce): k4-r1 = H00(a) + H01 + H02b. Metrik = 4 DOĞRULAMA bozulmasının (speckle_noise, gaussian_blur, spatter, saturate) ortalama hata % (düşük iyi), sürekli kurulum, şiddet 5, batch 200. Bu 4 bozulma için literatür çıpası YOK; aralıklar CIFAR-10-C genel bilgisinden ve K3 sonuçlarından (benzer gürültü/bulanıklık/hava/dijital grup davranışı) çıkarılmış GENİŞ tahminlerdir, kaynaklı değildir. Test akışı (15) kilitli.",
+  "_aciklama_v2": "2026-12-18 ~18:00 kullanıcı isteğiyle duraklatma: k4-r1 aşama 1 GEÇTİ (sonuclar/beklenti-k4-r1-asama1.md); aşama 2 yarıda kesildi (9/12), v2'de aşama 2 baştan + aşama 3. Kurallar DEĞİŞMEDİ."
+}

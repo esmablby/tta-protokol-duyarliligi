@@ -1,0 +1,32 @@
+{
+  "run_id": "20261223-142333_h04_tent3k_s3",
+  "varyant": "h04_tent3k",
+  "seed": "3",
+  "etiket": "tent n=3000 a3",
+  "ebeveyn": null,
+  "hipotez": "H04",
+  "kuyruk": "k4-r2b",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "tent",
+    "--seed",
+    "3",
+    "--n",
+    "3000",
+    "--bozulmalar",
+    "speckle_noise,gaussian_blur,spatter,saturate",
+    "--out",
+    "<WS>\\runs\\20261223-142333_h04_tent3k_s3/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-23T14:23:33",
+  "makine": "DESKTOP-6J4QOIV"
+}

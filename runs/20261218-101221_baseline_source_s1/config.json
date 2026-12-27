@@ -1,0 +1,30 @@
+{
+  "run_id": "20261218-101221_baseline_source_s1",
+  "varyant": "baseline_source",
+  "seed": "1",
+  "etiket": "source n=-1",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-baseline-v2",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "source",
+    "--seed",
+    "1",
+    "--n",
+    "-1",
+    "--out",
+    "<WS>\\runs\\20261218-101221_baseline_source_s1/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-18T10:12:21",
+  "makine": "DESKTOP-6J4QOIV"
+}

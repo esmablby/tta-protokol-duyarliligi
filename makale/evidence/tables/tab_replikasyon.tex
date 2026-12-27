@@ -1,0 +1,14 @@
+\begin{table}[!htbp]
+\caption{Test akışında replikasyon: bizim hata değerleri ve literatür aralıkları [\%]. Source ve BN-1 tam akış (tek seed); TENT ve EATA bozulma başına 1000 görüntü.}\label{tab:replikasyon}
+\footnotesize
+\begin{tabularx}{\textwidth}{lXlrrrl}
+\toprule
+Yöntem & Bizim [\%] & Veri & Seed & Literatür [\%] & Tolerans & Karar \\
+\midrule
+Source & 43.51 & tam akış (150k) & 1 & 43.5--43.51 & $\pm$0.10 & yeşil \\
+BN-1 & 20.35 & tam akış (150k) & 1 & 20.4--20.44 & $\pm$0.10 & yeşil \\
+TENT & 19.66 $\pm$ 0.79 & $n{=}1000$ (15k) & 3 & 20.0--20.7 & $\pm$1.2 & yeşil \\
+EATA & 19.18 $\pm$ 0.44 & $n{=}1000$ (15k) & 3 & 17.9--18.5 & $\pm$0.5 & sarı \\
+\bottomrule
+\end{tabularx}
+\end{table}

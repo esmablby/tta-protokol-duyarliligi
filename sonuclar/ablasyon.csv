@@ -1,0 +1,7 @@
+ebeveyn,varyant,bolge,n,fark_puan(ebeveyn-varyant),aciklama
+BN-1,SAR,val,1000,0.0,varsayilan reset 0.2: BN-1 ile bit-bit ayni
+BN-1,TENT-2adim,val,1000,0.242,TENT-1adim 0.28; ek adim kazandirmadi
+TENT,ETA,test,3000,0.733,anlamli degil
+TENT,ETA,val,3000,0.162,orneklem suzme+yeniden agirliklama
+TENT,ETA,val,6000,0.18,orneklem suzme+yeniden agirliklama
+EATA,ETA(Fisher kapali),val,1000,0.0,bit-bit ayni

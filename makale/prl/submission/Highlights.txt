@@ -1,0 +1,5 @@
+TTA gain over BN-1 grows with stream length on CIFAR-10-C (n = 1000 to 6000)
+Pre-registered CPU protocol: unmodified code, held-out validation, test lock
+Test stream, n = 3000: TENT gains +1.88 and ETA +2.61 points over BN-1
+SAR reduces to BN-1 and ETA equals EATA under default library settings
+Fisher penalty gradient is below 1e-6 of the entropy gradient in short streams

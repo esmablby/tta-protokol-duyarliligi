@@ -1,0 +1,30 @@
+{
+  "run_id": "20261218-161014_baseline_eata_s3",
+  "varyant": "baseline_eata",
+  "seed": "3",
+  "etiket": "eata n=1000",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-baseline-v2",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "eata",
+    "--seed",
+    "3",
+    "--n",
+    "1000",
+    "--out",
+    "<WS>\\runs\\20261218-161014_baseline_eata_s3/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-18T16:10:14",
+  "makine": "DESKTOP-6J4QOIV"
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261217-203125_baseline_bn1_s1",
+  "varyant": "baseline_bn1",
+  "seed": "1",
+  "etiket": "norm_test n=200",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-baseline",
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "norm_test",
+    "--seed",
+    "1",
+    "--n",
+    "200",
+    "--bozulmalar",
+    "gaussian_noise",
+    "--out",
+    "<WS>\\runs\\20261217-203125_baseline_bn1_s1/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-17T20:31:25",
+  "makine": "DESKTOP-6J4QOIV"
+}

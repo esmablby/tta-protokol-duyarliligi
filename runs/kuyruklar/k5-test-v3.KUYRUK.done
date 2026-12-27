@@ -1,0 +1,49 @@
+{
+  "kuyruk": "k5-test-v3",
+  "toplam": 5,
+  "koşulan": 5,
+  "basarili": 5,
+  "basarisiz": 0,
+  "sure_sn": 19875.6,
+  "bitis": "2026-12-27T03:55:51",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h08_tent",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "h08_eta",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "h08_ema",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "h08_ema",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "h08_ema",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

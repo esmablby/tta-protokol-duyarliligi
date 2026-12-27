@@ -1,0 +1,133 @@
+{
+    "asama":  {
+                  "2":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_bn1"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_tent"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_eta"
+                                             },
+                                             {
+                                                 "referans":  "h07_bn1",
+                                                 "kaynak":  "H07 kırmızı bayrak eşiği G\u003e3.0 (kartta)",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h07_tent"
+                                             },
+                                             {
+                                                 "referans":  "h07_bn1",
+                                                 "kaynak":  "H07 kırmızı bayrak eşiği",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h07_eta"
+                                             },
+                                             {
+                                                 "alt":  1,
+                                                 "ust":  18000,
+                                                 "metrik":  "sure_sn",
+                                                 "tur":  "ikincil_aralik"
+                                             }
+                                         ],
+                            "aciklama":  "ÖN-UÇUŞ n=600"
+                        },
+                  "1":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "ust":  100,
+                                                 "kaynak":  "tanım",
+                                                 "alt":  0,
+                                                 "tur":  "aralik"
+                                             },
+                                             {
+                                                 "n":  3,
+                                                 "tur":  "min_kosum"
+                                             }
+                                         ],
+                            "aciklama":  "DUMAN"
+                        },
+                  "3":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_bn1"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_tent"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00/H02c/H04 val sonuçları (BN-1 ≈16, TENT ≈15.3-15.8) etrafında geniş",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h07_eta"
+                                             },
+                                             {
+                                                 "referans":  "h07_bn1",
+                                                 "kaynak":  "H07 kırmızı bayrak eşiği G\u003e3.0 (kartta)",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h07_tent"
+                                             },
+                                             {
+                                                 "referans":  "h07_bn1",
+                                                 "kaynak":  "H07 kırmızı bayrak eşiği",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h07_eta"
+                                             },
+                                             {
+                                                 "alt":  1,
+                                                 "ust":  18000,
+                                                 "metrik":  "sure_sn",
+                                                 "tur":  "ikincil_aralik"
+                                             },
+                                             {
+                                                 "n":  9,
+                                                 "tur":  "min_kosum"
+                                             }
+                                         ],
+                            "aciklama":  "TAM n=6000 × 3 seed"
+                        }
+              },
+    "metrik":  "ortalama_hata_yuzde",
+    "yon":  "min",
+    "_aciklama":  "ÖN-KAYIT (2026-12-23 16:07, koşumdan önce): k4-r3 = H07 (n=6000). Aralıklar kaynaklı değil, geniş tahmin. Test akışı kilitli."
+}

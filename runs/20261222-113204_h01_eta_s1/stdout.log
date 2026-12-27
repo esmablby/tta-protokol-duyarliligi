@@ -1,0 +1,2 @@
+# 2026-12-22T11:32:04 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\rakip_kos.py' --kok '<WS>' --yontem eta --seed 1 --n 1000 --bozulmalar speckle_noise,gaussian_blur,spatter,saturate --out '<WS>\runs\20261222-113204_h01_eta_s1/metrics.json'
+{"ortalama_hata_yuzde": 16.175, "n_bozulma": 4, "n_ornek_toplam": 4000, "sure_sn": 496.9}

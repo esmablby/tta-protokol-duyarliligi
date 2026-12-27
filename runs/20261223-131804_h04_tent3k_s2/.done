@@ -1,0 +1,19 @@
+{
+  "rc": 0,
+  "sure_sn": 1168.6,
+  "bitis": "2026-12-23T13:37:33",
+  "metrics_var": true,
+  "metrics": {
+    "ortalama_hata_yuzde": 14.7075,
+    "n_bozulma": 4,
+    "n_ornek_toplam": 12000,
+    "sure_sn": 1168.3,
+    "yontem": "tent",
+    "seed": 2,
+    "n": 3000,
+    "hata_speckle_noise": 24.9,
+    "hata_gaussian_blur": 12.13,
+    "hata_spatter": 13.97,
+    "hata_saturate": 7.83
+  }
+}

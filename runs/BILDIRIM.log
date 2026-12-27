@@ -1,0 +1,338 @@
+2026-12-17T20:30:52 KUYRUK-BAŞLADI k3-baseline toplam=20 paralel=1 pid=4704 kademeli=1,2,3
+2026-12-17T20:30:52 AŞAMA-BAŞLADI k3-baseline asama=1 kosum=4
+2026-12-17T20:30:52 BAŞLADI 20261217-203052_baseline_source_s1 pid=29420 varyant=baseline_source seed=1
+2026-12-17T20:31:25 BİTTİ 20261217-203052_baseline_source_s1 rc=0 sure=33.1s ortalama_hata_yuzde=70.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=33.0, yontem=source, seed=1
+2026-12-17T20:31:26 BAŞLADI 20261217-203125_baseline_bn1_s1 pid=1072 varyant=baseline_bn1 seed=1
+2026-12-17T20:31:57 BİTTİ 20261217-203125_baseline_bn1_s1 rc=0 sure=31.8s ortalama_hata_yuzde=30.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=31.7, yontem=norm_test, seed=1
+2026-12-17T20:31:58 BAŞLADI 20261217-203157_baseline_tent_s1 pid=352 varyant=baseline_tent seed=1
+2026-12-17T20:32:50 BİTTİ 20261217-203157_baseline_tent_s1 rc=0 sure=52.0s ortalama_hata_yuzde=30.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=51.9, yontem=tent, seed=1
+2026-12-17T20:32:50 BAŞLADI 20261217-203250_baseline_eata_s1 pid=33176 varyant=baseline_eata seed=1
+2026-12-17T20:37:25 BİTTİ 20261217-203250_baseline_eata_s1 rc=0 sure=274.7s ortalama_hata_yuzde=30.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=274.5, yontem=eata, seed=1
+2026-12-17T20:37:25 AŞAMA-GEÇTİ k3-baseline asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k3-baseline-asama1.md
+2026-12-17T20:37:25 AŞAMA-BAŞLADI k3-baseline asama=2 kosum=8
+2026-12-17T20:37:25 BAŞLADI 20261217-203725_baseline_source_s1 pid=26016 varyant=baseline_source seed=1
+2026-12-17T20:41:22 BİTTİ 20261217-203725_baseline_source_s1 rc=0 sure=237.3s ortalama_hata_yuzde=45.634, n_bozulma=5, n_ornek_toplam=3000, sure_sn=237.2, yontem=source, seed=1
+2026-12-17T20:41:22 BAŞLADI 20261217-204122_baseline_bn1_s1 pid=25424 varyant=baseline_bn1 seed=1
+2026-12-17T20:45:06 BİTTİ 20261217-204122_baseline_bn1_s1 rc=0 sure=223.2s ortalama_hata_yuzde=22.6, n_bozulma=5, n_ornek_toplam=3000, sure_sn=223.1, yontem=norm_test, seed=1
+2026-12-17T20:45:06 BAŞLADI 20261217-204506_baseline_tent_s1 pid=18384 varyant=baseline_tent seed=1
+2026-12-17T20:51:04 BİTTİ 20261217-204506_baseline_tent_s1 rc=0 sure=358.1s ortalama_hata_yuzde=22.4, n_bozulma=5, n_ornek_toplam=3000, sure_sn=358.0, yontem=tent, seed=1
+2026-12-17T20:51:04 BAŞLADI 20261217-205104_baseline_eata_s1 pid=36572 varyant=baseline_eata seed=1
+2026-12-17T21:00:33 BİTTİ 20261217-205104_baseline_eata_s1 rc=0 sure=569.4s ortalama_hata_yuzde=22.068, n_bozulma=5, n_ornek_toplam=3000, sure_sn=569.3, yontem=eata, seed=1
+2026-12-17T21:00:34 BAŞLADI 20261217-210033_baseline_source_s2 pid=24208 varyant=baseline_source seed=2
+2026-12-17T21:04:02 BİTTİ 20261217-210033_baseline_source_s2 rc=0 sure=208.1s ortalama_hata_yuzde=43.766, n_bozulma=5, n_ornek_toplam=3000, sure_sn=208.0, yontem=source, seed=2
+2026-12-17T21:04:02 BAŞLADI 20261217-210402_baseline_bn1_s2 pid=17340 varyant=baseline_bn1 seed=2
+2026-12-17T21:07:35 BİTTİ 20261217-210402_baseline_bn1_s2 rc=0 sure=213.7s ortalama_hata_yuzde=19.1, n_bozulma=5, n_ornek_toplam=3000, sure_sn=213.6, yontem=norm_test, seed=2
+2026-12-17T21:07:36 BAŞLADI 20261217-210736_baseline_tent_s2 pid=3380 varyant=baseline_tent seed=2
+2026-12-17T21:13:34 BİTTİ 20261217-210736_baseline_tent_s2 rc=0 sure=358.0s ortalama_hata_yuzde=18.866, n_bozulma=5, n_ornek_toplam=3000, sure_sn=357.9, yontem=tent, seed=2
+2026-12-17T21:13:34 BAŞLADI 20261217-211334_baseline_eata_s2 pid=11352 varyant=baseline_eata seed=2
+2026-12-17T21:22:44 BİTTİ 20261217-211334_baseline_eata_s2 rc=0 sure=550.3s ortalama_hata_yuzde=18.7, n_bozulma=5, n_ornek_toplam=3000, sure_sn=550.2, yontem=eata, seed=2
+2026-12-17T21:22:44 AŞAMA-GEÇTİ k3-baseline asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k3-baseline-asama2.md
+2026-12-17T21:22:44 AŞAMA-BAŞLADI k3-baseline asama=3 kosum=8
+2026-12-17T21:22:44 BAŞLADI 20261217-212244_baseline_source_s1 pid=17184 varyant=baseline_source seed=1
+2026-12-17T21:37:30 YETİM-DAMGA 20261217-212244_baseline_source_s1 rc=96
+2026-12-18T10:12:20 KUYRUK-BAŞLADI k3-baseline-v2 toplam=8 paralel=1 pid=30288 kademeli=3
+2026-12-18T10:12:20 AŞAMA-BAŞLADI k3-baseline-v2 asama=3 kosum=8
+2026-12-18T10:12:21 BAŞLADI 20261218-101221_baseline_source_s1 pid=19132 varyant=baseline_source seed=1
+2026-12-18T11:57:20 BİTTİ 20261218-101221_baseline_source_s1 rc=0 sure=6299.7s ortalama_hata_yuzde=43.5133, n_bozulma=15, n_ornek_toplam=150000, sure_sn=6299.5, yontem=source, seed=1
+2026-12-18T11:57:20 BAŞLADI 20261218-115720_baseline_bn1_s1 pid=18668 varyant=baseline_bn1 seed=1
+2026-12-18T13:50:39 BİTTİ 20261218-115720_baseline_bn1_s1 rc=0 sure=6798.2s ortalama_hata_yuzde=20.346, n_bozulma=15, n_ornek_toplam=150000, sure_sn=6798.1, yontem=norm_test, seed=1
+2026-12-18T13:50:39 BAŞLADI 20261218-135039_baseline_tent_s1 pid=28656 varyant=baseline_tent seed=1
+2026-12-18T14:17:51 BİTTİ 20261218-135039_baseline_tent_s1 rc=0 sure=1631.7s ortalama_hata_yuzde=20.5733, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1631.6, yontem=tent, seed=1
+2026-12-18T14:17:51 BAŞLADI 20261218-141751_baseline_tent_s2 pid=14756 varyant=baseline_tent seed=2
+2026-12-18T14:44:35 BİTTİ 20261218-141751_baseline_tent_s2 rc=0 sure=1604.6s ortalama_hata_yuzde=19.1733, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1604.5, yontem=tent, seed=2
+2026-12-18T14:44:36 BAŞLADI 20261218-144435_baseline_tent_s3 pid=18076 varyant=baseline_tent seed=3
+2026-12-18T15:10:51 BİTTİ 20261218-144435_baseline_tent_s3 rc=0 sure=1575.5s ortalama_hata_yuzde=19.2333, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1575.4, yontem=tent, seed=3
+2026-12-18T15:10:51 BAŞLADI 20261218-151051_baseline_eata_s1 pid=37976 varyant=baseline_eata seed=1
+2026-12-18T15:40:33 BİTTİ 20261218-151051_baseline_eata_s1 rc=0 sure=1781.6s ortalama_hata_yuzde=19.6267, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1781.5, yontem=eata, seed=1
+2026-12-18T15:40:33 BAŞLADI 20261218-154033_baseline_eata_s2 pid=3824 varyant=baseline_eata seed=2
+2026-12-18T16:10:14 BİTTİ 20261218-154033_baseline_eata_s2 rc=0 sure=1780.7s ortalama_hata_yuzde=18.7533, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1780.6, yontem=eata, seed=2
+2026-12-18T16:10:14 BAŞLADI 20261218-161014_baseline_eata_s3 pid=25680 varyant=baseline_eata seed=3
+2026-12-18T16:39:58 BİTTİ 20261218-161014_baseline_eata_s3 rc=0 sure=1784.5s ortalama_hata_yuzde=19.1467, n_bozulma=15, n_ornek_toplam=15000, sure_sn=1784.4, yontem=eata, seed=3
+2026-12-18T16:40:02 KUYRUK-BİTTİ k3-baseline-v2 basarili=8/8 sure=23257.9s
+2026-12-18T17:41:32 KUYRUK-BAŞLADI k4-r1 toplam=36 paralel=1 pid=11156 kademeli=1,2,3
+2026-12-18T17:41:32 AŞAMA-BAŞLADI k4-r1 asama=1 kosum=6
+2026-12-18T17:41:32 BAŞLADI 20261218-174132_h00_source_s1 pid=27592 varyant=h00_source seed=1
+2026-12-18T17:42:03 BİTTİ 20261218-174132_h00_source_s1 rc=0 sure=30.3s ortalama_hata_yuzde=59.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=30.1, yontem=source, seed=1
+2026-12-18T17:42:03 BAŞLADI 20261218-174203_h00_bn1_s1 pid=17548 varyant=h00_bn1 seed=1
+2026-12-18T17:42:32 BİTTİ 20261218-174203_h00_bn1_s1 rc=0 sure=28.6s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=28.5, yontem=norm_test, seed=1
+2026-12-18T17:42:32 BAŞLADI 20261218-174232_h00_tent_s1 pid=34228 varyant=h00_tent seed=1
+2026-12-18T17:43:12 BİTTİ 20261218-174232_h00_tent_s1 rc=0 sure=40.5s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=40.4, yontem=tent, seed=1
+2026-12-18T17:43:12 BAŞLADI 20261218-174312_h00_eata_s1 pid=37984 varyant=h00_eata seed=1
+2026-12-18T17:47:07 BİTTİ 20261218-174312_h00_eata_s1 rc=0 sure=234.7s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=234.6, yontem=eata, seed=1
+2026-12-18T17:47:07 BAŞLADI 20261218-174707_h01_eta_s1 pid=36336 varyant=h01_eta seed=1
+2026-12-18T17:47:46 BİTTİ 20261218-174707_h01_eta_s1 rc=0 sure=38.7s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=38.6, yontem=eta, seed=1
+2026-12-18T17:47:46 BAŞLADI 20261218-174746_h02_bnema_s1 pid=38528 varyant=h02_bnema seed=1
+2026-12-18T17:48:24 BİTTİ 20261218-174746_h02_bnema_s1 rc=0 sure=37.5s ortalama_hata_yuzde=54.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=37.4, yontem=norm_ema, seed=1
+2026-12-18T17:48:24 AŞAMA-GEÇTİ k4-r1 asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r1-asama1.md
+2026-12-18T17:48:24 AŞAMA-BAŞLADI k4-r1 asama=2 kosum=12
+2026-12-18T17:48:24 BAŞLADI 20261218-174824_h00_source_s1 pid=19284 varyant=h00_source seed=1
+2026-12-18T17:49:48 BİTTİ 20261218-174824_h00_source_s1 rc=0 sure=84.2s ortalama_hata_yuzde=67.415, n_bozulma=2, n_ornek_toplam=1200, sure_sn=84.1, yontem=source, seed=1
+2026-12-18T17:49:48 BAŞLADI 20261218-174948_h00_bn1_s1 pid=34456 varyant=h00_bn1 seed=1
+2026-12-18T17:51:16 BİTTİ 20261218-174948_h00_bn1_s1 rc=0 sure=87.4s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=87.3, yontem=norm_test, seed=1
+2026-12-18T17:51:16 BAŞLADI 20261218-175116_h00_tent_s1 pid=14756 varyant=h00_tent seed=1
+2026-12-18T17:53:42 BİTTİ 20261218-175116_h00_tent_s1 rc=0 sure=145.8s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=145.7, yontem=tent, seed=1
+2026-12-18T17:53:42 BAŞLADI 20261218-175342_h00_eata_s1 pid=27892 varyant=h00_eata seed=1
+2026-12-18T17:56:37 YETİM-DAMGA 20261218-175342_h00_eata_s1 rc=96
+2026-12-22T10:25:25 KUYRUK-BAŞLADI k4-r1-v2 toplam=30 paralel=1 pid=23776 kademeli=2,3
+2026-12-22T10:25:25 AŞAMA-BAŞLADI k4-r1-v2 asama=2 kosum=12
+2026-12-22T10:25:26 BAŞLADI 20261222-102525_h00_source_s1 pid=31740 varyant=h00_source seed=1
+2026-12-22T10:27:49 BİTTİ 20261222-102525_h00_source_s1 rc=0 sure=143.8s ortalama_hata_yuzde=67.415, n_bozulma=2, n_ornek_toplam=1200, sure_sn=142.0, yontem=source, seed=1
+2026-12-22T10:27:49 BAŞLADI 20261222-102749_h00_bn1_s1 pid=3824 varyant=h00_bn1 seed=1
+2026-12-22T10:29:49 BİTTİ 20261222-102749_h00_bn1_s1 rc=0 sure=119.6s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=119.5, yontem=norm_test, seed=1
+2026-12-22T10:29:49 BAŞLADI 20261222-102949_h00_tent_s1 pid=36180 varyant=h00_tent seed=1
+2026-12-22T10:32:40 BİTTİ 20261222-102949_h00_tent_s1 rc=0 sure=170.9s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=170.8, yontem=tent, seed=1
+2026-12-22T10:32:40 BAŞLADI 20261222-103240_h00_eata_s1 pid=10972 varyant=h00_eata seed=1
+2026-12-22T10:39:18 BİTTİ 20261222-103240_h00_eata_s1 rc=0 sure=397.7s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=397.6, yontem=eata, seed=1
+2026-12-22T10:39:18 BAŞLADI 20261222-103918_h01_eta_s1 pid=39468 varyant=h01_eta seed=1
+2026-12-22T10:42:10 BİTTİ 20261222-103918_h01_eta_s1 rc=0 sure=172.3s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=172.1, yontem=eta, seed=1
+2026-12-22T10:42:11 BAŞLADI 20261222-104211_h02_bnema_s1 pid=38572 varyant=h02_bnema seed=1
+2026-12-22T10:44:55 BİTTİ 20261222-104211_h02_bnema_s1 rc=0 sure=164.6s ortalama_hata_yuzde=61.335, n_bozulma=2, n_ornek_toplam=1200, sure_sn=164.3, yontem=norm_ema, seed=1
+2026-12-22T10:44:55 BAŞLADI 20261222-104455_h00_source_s2 pid=23120 varyant=h00_source seed=2
+2026-12-22T10:46:34 BİTTİ 20261222-104455_h00_source_s2 rc=0 sure=98.3s ortalama_hata_yuzde=66.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=98.2, yontem=source, seed=2
+2026-12-22T10:46:34 BAŞLADI 20261222-104634_h00_bn1_s2 pid=40044 varyant=h00_bn1 seed=2
+2026-12-22T10:48:12 BİTTİ 20261222-104634_h00_bn1_s2 rc=0 sure=98.3s ortalama_hata_yuzde=18.835, n_bozulma=2, n_ornek_toplam=1200, sure_sn=98.2, yontem=norm_test, seed=2
+2026-12-22T10:48:12 BAŞLADI 20261222-104812_h00_tent_s2 pid=22984 varyant=h00_tent seed=2
+2026-12-22T10:50:59 BİTTİ 20261222-104812_h00_tent_s2 rc=0 sure=167.0s ortalama_hata_yuzde=19.0, n_bozulma=2, n_ornek_toplam=1200, sure_sn=166.9, yontem=tent, seed=2
+2026-12-22T10:51:00 BAŞLADI 20261222-105100_h00_eata_s2 pid=34264 varyant=h00_eata seed=2
+2026-12-22T10:57:36 BİTTİ 20261222-105100_h00_eata_s2 rc=0 sure=396.8s ortalama_hata_yuzde=18.92, n_bozulma=2, n_ornek_toplam=1200, sure_sn=396.7, yontem=eata, seed=2
+2026-12-22T10:57:37 BAŞLADI 20261222-105737_h01_eta_s2 pid=7004 varyant=h01_eta seed=2
+2026-12-22T11:00:21 BİTTİ 20261222-105737_h01_eta_s2 rc=0 sure=164.6s ortalama_hata_yuzde=18.92, n_bozulma=2, n_ornek_toplam=1200, sure_sn=164.5, yontem=eta, seed=2
+2026-12-22T11:00:21 BAŞLADI 20261222-110021_h02_bnema_s2 pid=12600 varyant=h02_bnema seed=2
+2026-12-22T11:02:55 BİTTİ 20261222-110021_h02_bnema_s2 rc=0 sure=154.1s ortalama_hata_yuzde=61.75, n_bozulma=2, n_ornek_toplam=1200, sure_sn=154.0, yontem=norm_ema, seed=2
+2026-12-22T11:02:56 AŞAMA-GEÇTİ k4-r1-v2 asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r1-v2-asama2.md
+2026-12-22T11:02:56 AŞAMA-BAŞLADI k4-r1-v2 asama=3 kosum=18
+2026-12-22T11:02:56 BAŞLADI 20261222-110256_h00_source_s1 pid=39840 varyant=h00_source seed=1
+2026-12-22T11:07:17 BİTTİ 20261222-110256_h00_source_s1 rc=0 sure=260.5s ortalama_hata_yuzde=43.8, n_bozulma=4, n_ornek_toplam=4000, sure_sn=260.3, yontem=source, seed=1
+2026-12-22T11:07:17 BAŞLADI 20261222-110717_h00_bn1_s1 pid=40108 varyant=h00_bn1 seed=1
+2026-12-22T11:11:46 BİTTİ 20261222-110717_h00_bn1_s1 rc=0 sure=269.4s ortalama_hata_yuzde=16.525, n_bozulma=4, n_ornek_toplam=4000, sure_sn=269.3, yontem=norm_test, seed=1
+2026-12-22T11:11:46 BAŞLADI 20261222-111146_h00_tent_s1 pid=22272 varyant=h00_tent seed=1
+2026-12-22T11:19:59 BİTTİ 20261222-111146_h00_tent_s1 rc=0 sure=492.8s ortalama_hata_yuzde=16.2, n_bozulma=4, n_ornek_toplam=4000, sure_sn=492.7, yontem=tent, seed=1
+2026-12-22T11:19:59 BAŞLADI 20261222-111959_h00_eata_s1 pid=15460 varyant=h00_eata seed=1
+2026-12-22T11:32:04 BİTTİ 20261222-111959_h00_eata_s1 rc=0 sure=724.9s ortalama_hata_yuzde=16.175, n_bozulma=4, n_ornek_toplam=4000, sure_sn=724.8, yontem=eata, seed=1
+2026-12-22T11:32:04 BAŞLADI 20261222-113204_h01_eta_s1 pid=25176 varyant=h01_eta seed=1
+2026-12-22T11:40:22 BİTTİ 20261222-113204_h01_eta_s1 rc=0 sure=497.0s ortalama_hata_yuzde=16.175, n_bozulma=4, n_ornek_toplam=4000, sure_sn=496.9, yontem=eta, seed=1
+2026-12-22T11:40:22 BAŞLADI 20261222-114022_h02_bnema_s1 pid=30200 varyant=h02_bnema seed=1
+2026-12-22T11:48:06 BİTTİ 20261222-114022_h02_bnema_s1 rc=0 sure=464.0s ortalama_hata_yuzde=38.8, n_bozulma=4, n_ornek_toplam=4000, sure_sn=463.9, yontem=norm_ema, seed=1
+2026-12-22T11:48:06 BAŞLADI 20261222-114806_h00_source_s2 pid=30300 varyant=h00_source seed=2
+2026-12-22T11:52:25 BİTTİ 20261222-114806_h00_source_s2 rc=0 sure=259.6s ortalama_hata_yuzde=42.275, n_bozulma=4, n_ornek_toplam=4000, sure_sn=259.4, yontem=source, seed=2
+2026-12-22T11:52:26 BAŞLADI 20261222-115226_h00_bn1_s2 pid=1348 varyant=h00_bn1 seed=2
+2026-12-22T11:56:57 BİTTİ 20261222-115226_h00_bn1_s2 rc=0 sure=270.9s ortalama_hata_yuzde=15.725, n_bozulma=4, n_ornek_toplam=4000, sure_sn=270.8, yontem=norm_test, seed=2
+2026-12-22T11:56:57 BAŞLADI 20261222-115657_h00_tent_s2 pid=19816 varyant=h00_tent seed=2
+2026-12-22T12:05:04 BİTTİ 20261222-115657_h00_tent_s2 rc=0 sure=487.4s ortalama_hata_yuzde=15.525, n_bozulma=4, n_ornek_toplam=4000, sure_sn=487.3, yontem=tent, seed=2
+2026-12-22T12:05:04 BAŞLADI 20261222-120504_h00_eata_s2 pid=40264 varyant=h00_eata seed=2
+2026-12-22T12:17:06 BİTTİ 20261222-120504_h00_eata_s2 rc=0 sure=721.6s ortalama_hata_yuzde=15.55, n_bozulma=4, n_ornek_toplam=4000, sure_sn=721.5, yontem=eata, seed=2
+2026-12-22T12:17:06 BAŞLADI 20261222-121706_h01_eta_s2 pid=25652 varyant=h01_eta seed=2
+2026-12-22T12:25:14 BİTTİ 20261222-121706_h01_eta_s2 rc=0 sure=487.9s ortalama_hata_yuzde=15.55, n_bozulma=4, n_ornek_toplam=4000, sure_sn=487.7, yontem=eta, seed=2
+2026-12-22T12:25:14 BAŞLADI 20261222-122514_h02_bnema_s2 pid=36432 varyant=h02_bnema seed=2
+2026-12-22T12:32:53 BİTTİ 20261222-122514_h02_bnema_s2 rc=0 sure=458.8s ortalama_hata_yuzde=38.575, n_bozulma=4, n_ornek_toplam=4000, sure_sn=458.7, yontem=norm_ema, seed=2
+2026-12-22T12:32:53 BAŞLADI 20261222-123253_h00_source_s3 pid=16872 varyant=h00_source seed=3
+2026-12-22T12:37:10 BİTTİ 20261222-123253_h00_source_s3 rc=0 sure=256.5s ortalama_hata_yuzde=41.6, n_bozulma=4, n_ornek_toplam=4000, sure_sn=256.4, yontem=source, seed=3
+2026-12-22T12:37:10 BAŞLADI 20261222-123710_h00_bn1_s3 pid=34804 varyant=h00_bn1 seed=3
+2026-12-22T12:41:36 BİTTİ 20261222-123710_h00_bn1_s3 rc=0 sure=265.9s ortalama_hata_yuzde=16.0, n_bozulma=4, n_ornek_toplam=4000, sure_sn=265.8, yontem=norm_test, seed=3
+2026-12-22T12:41:36 BAŞLADI 20261222-124136_h00_tent_s3 pid=14696 varyant=h00_tent seed=3
+2026-12-22T12:49:40 BİTTİ 20261222-124136_h00_tent_s3 rc=0 sure=484.6s ortalama_hata_yuzde=15.675, n_bozulma=4, n_ornek_toplam=4000, sure_sn=484.5, yontem=tent, seed=3
+2026-12-22T12:49:41 BAŞLADI 20261222-124940_h00_eata_s3 pid=40948 varyant=h00_eata seed=3
+2026-12-22T13:01:30 BİTTİ 20261222-124940_h00_eata_s3 rc=0 sure=709.4s ortalama_hata_yuzde=15.75, n_bozulma=4, n_ornek_toplam=4000, sure_sn=709.3, yontem=eata, seed=3
+2026-12-22T13:01:30 BAŞLADI 20261222-130130_h01_eta_s3 pid=22032 varyant=h01_eta seed=3
+2026-12-22T13:09:32 BİTTİ 20261222-130130_h01_eta_s3 rc=0 sure=481.5s ortalama_hata_yuzde=15.75, n_bozulma=4, n_ornek_toplam=4000, sure_sn=481.4, yontem=eta, seed=3
+2026-12-22T13:09:32 BAŞLADI 20261222-130932_h02_bnema_s3 pid=2936 varyant=h02_bnema seed=3
+2026-12-22T13:17:06 BİTTİ 20261222-130932_h02_bnema_s3 rc=0 sure=454.4s ortalama_hata_yuzde=38.1, n_bozulma=4, n_ornek_toplam=4000, sure_sn=454.3, yontem=norm_ema, seed=3
+2026-12-22T13:17:10 KUYRUK-BİTTİ k4-r1-v2 basarili=30/30 sure=10300.7s
+2026-12-22T13:49:27 KUYRUK-BAŞLADI k4-r2a toplam=12 paralel=1 pid=23508 kademeli=1,2,3
+2026-12-22T13:49:27 AŞAMA-BAŞLADI k4-r2a asama=1 kosum=2
+2026-12-22T13:49:27 BAŞLADI 20261222-134927_h02c_bn1_s1 pid=36296 varyant=h02c_bn1 seed=1
+2026-12-22T13:49:55 BİTTİ 20261222-134927_h02c_bn1_s1 rc=0 sure=27.8s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=27.7, yontem=norm_test, seed=1
+2026-12-22T13:49:55 BAŞLADI 20261222-134955_h02c_bnema_s1 pid=12152 varyant=h02c_bnema seed=1
+2026-12-22T13:50:31 BİTTİ 20261222-134955_h02c_bnema_s1 rc=0 sure=35.6s ortalama_hata_yuzde=54.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=35.5, yontem=norm_ema, seed=1
+2026-12-22T13:50:31 AŞAMA-GEÇTİ k4-r2a asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r2a-asama1.md
+2026-12-22T13:50:31 AŞAMA-BAŞLADI k4-r2a asama=2 kosum=4
+2026-12-22T13:50:31 BAŞLADI 20261222-135031_h02c_bn1_s1 pid=16804 varyant=h02c_bn1 seed=1
+2026-12-22T13:51:57 BİTTİ 20261222-135031_h02c_bn1_s1 rc=0 sure=85.6s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=85.5, yontem=norm_test, seed=1
+2026-12-22T13:51:57 BAŞLADI 20261222-135157_h02c_bnema_s1 pid=23972 varyant=h02c_bnema seed=1
+2026-12-22T13:54:15 BİTTİ 20261222-135157_h02c_bnema_s1 rc=0 sure=138.7s ortalama_hata_yuzde=61.335, n_bozulma=2, n_ornek_toplam=1200, sure_sn=138.6, yontem=norm_ema, seed=1
+2026-12-22T13:54:16 BAŞLADI 20261222-135416_h02c_bn1_s2 pid=39428 varyant=h02c_bn1 seed=2
+2026-12-22T13:55:44 BİTTİ 20261222-135416_h02c_bn1_s2 rc=0 sure=88.2s ortalama_hata_yuzde=18.835, n_bozulma=2, n_ornek_toplam=1200, sure_sn=88.1, yontem=norm_test, seed=2
+2026-12-22T13:55:44 BAŞLADI 20261222-135544_h02c_bnema_s2 pid=20780 varyant=h02c_bnema seed=2
+2026-12-22T13:58:00 BİTTİ 20261222-135544_h02c_bnema_s2 rc=0 sure=135.7s ortalama_hata_yuzde=61.75, n_bozulma=2, n_ornek_toplam=1200, sure_sn=135.6, yontem=norm_ema, seed=2
+2026-12-22T13:58:00 AŞAMA-GEÇTİ k4-r2a asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r2a-asama2.md
+2026-12-22T13:58:00 AŞAMA-BAŞLADI k4-r2a asama=3 kosum=6
+2026-12-22T13:58:00 BAŞLADI 20261222-135800_h02c_bn1_s1 pid=20388 varyant=h02c_bn1 seed=1
+2026-12-22T14:07:30 BİTTİ 20261222-135800_h02c_bn1_s1 rc=0 sure=569.5s ortalama_hata_yuzde=16.4925, n_bozulma=4, n_ornek_toplam=12000, sure_sn=569.3, yontem=norm_test, seed=1
+2026-12-22T14:07:30 BAŞLADI 20261222-140730_h02c_bnema_s1 pid=16872 varyant=h02c_bnema seed=1
+2026-12-22T14:24:54 BİTTİ 20261222-140730_h02c_bnema_s1 rc=0 sure=1043.9s ortalama_hata_yuzde=32.4425, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1043.8, yontem=norm_ema, seed=1
+2026-12-22T14:24:54 BAŞLADI 20261222-142454_h02c_bn1_s2 pid=6528 varyant=h02c_bn1 seed=2
+2026-12-22T14:34:53 BİTTİ 20261222-142454_h02c_bn1_s2 rc=0 sure=599.5s ortalama_hata_yuzde=15.485, n_bozulma=4, n_ornek_toplam=12000, sure_sn=599.4, yontem=norm_test, seed=2
+2026-12-22T14:34:54 BAŞLADI 20261222-143454_h02c_bnema_s2 pid=17848 varyant=h02c_bnema seed=2
+2026-12-22T14:55:30 BİTTİ 20261222-143454_h02c_bnema_s2 rc=0 sure=1236.3s ortalama_hata_yuzde=32.0575, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1236.2, yontem=norm_ema, seed=2
+2026-12-22T14:55:30 BAŞLADI 20261222-145530_h02c_bn1_s3 pid=36032 varyant=h02c_bn1 seed=3
+2026-12-22T15:06:03 BİTTİ 20261222-145530_h02c_bn1_s3 rc=0 sure=633.2s ortalama_hata_yuzde=16.315, n_bozulma=4, n_ornek_toplam=12000, sure_sn=633.1, yontem=norm_test, seed=3
+2026-12-22T15:06:03 BAŞLADI 20261222-150603_h02c_bnema_s3 pid=40780 varyant=h02c_bnema seed=3
+2026-12-22T15:26:04 BİTTİ 20261222-150603_h02c_bnema_s3 rc=0 sure=1200.8s ortalama_hata_yuzde=32.125, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1200.7, yontem=norm_ema, seed=3
+2026-12-22T15:26:07 KUYRUK-BİTTİ k4-r2a basarili=12/12 sure=5797.3s
+2026-12-23T10:22:54 KUYRUK-BAŞLADI k4-r2b toplam=24 paralel=1 pid=40188 kademeli=1,2,3
+2026-12-23T10:22:54 AŞAMA-BAŞLADI k4-r2b asama=1 kosum=4
+2026-12-23T10:22:54 BAŞLADI 20261223-102254_h05_sar_s1 pid=6204 varyant=h05_sar seed=1
+2026-12-23T10:24:00 BİTTİ 20261223-102254_h05_sar_s1 rc=0 sure=66.0s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=65.8, yontem=sar, seed=1
+2026-12-23T10:24:00 BAŞLADI 20261223-102400_h06_tent2_s1 pid=28252 varyant=h06_tent2 seed=1
+2026-12-23T10:25:41 BİTTİ 20261223-102400_h06_tent2_s1 rc=0 sure=100.4s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=100.2, yontem=tent, seed=1
+2026-12-23T10:25:41 BAŞLADI 20261223-102541_h04_tent3k_s1 pid=31032 varyant=h04_tent3k seed=1
+2026-12-23T10:27:25 BİTTİ 20261223-102541_h04_tent3k_s1 rc=0 sure=103.8s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=103.7, yontem=tent, seed=1
+2026-12-23T10:27:25 BAŞLADI 20261223-102725_h04_eta3k_s1 pid=33148 varyant=h04_eta3k seed=1
+2026-12-23T10:29:14 BİTTİ 20261223-102725_h04_eta3k_s1 rc=0 sure=109.2s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=108.8, yontem=eta, seed=1
+2026-12-23T10:29:15 AŞAMA-GEÇTİ k4-r2b asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r2b-asama1.md
+2026-12-23T10:29:15 AŞAMA-BAŞLADI k4-r2b asama=2 kosum=8
+2026-12-23T10:29:16 BAŞLADI 20261223-102915_h05_sar_s1 pid=41364 varyant=h05_sar seed=1
+2026-12-23T10:40:55 BİTTİ 20261223-102915_h05_sar_s1 rc=0 sure=699.9s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=699.5, yontem=sar, seed=1
+2026-12-23T10:40:56 BAŞLADI 20261223-104056_h06_tent2_s1 pid=39520 varyant=h06_tent2 seed=1
+2026-12-23T10:52:31 BİTTİ 20261223-104056_h06_tent2_s1 rc=0 sure=695.0s ortalama_hata_yuzde=22.25, n_bozulma=2, n_ornek_toplam=1200, sure_sn=694.6, yontem=tent, seed=1
+2026-12-23T10:52:31 BAŞLADI 20261223-105231_h04_tent3k_s1 pid=29188 varyant=h04_tent3k seed=1
+2026-12-23T10:59:08 BİTTİ 20261223-105231_h04_tent3k_s1 rc=0 sure=396.2s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=395.8, yontem=tent, seed=1
+2026-12-23T10:59:08 BAŞLADI 20261223-105908_h04_eta3k_s1 pid=10988 varyant=h04_eta3k seed=1
+2026-12-23T11:05:49 BİTTİ 20261223-105908_h04_eta3k_s1 rc=0 sure=401.5s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=401.1, yontem=eta, seed=1
+2026-12-23T11:05:50 BAŞLADI 20261223-110550_h05_sar_s2 pid=11616 varyant=h05_sar seed=2
+2026-12-23T11:17:31 BİTTİ 20261223-110550_h05_sar_s2 rc=0 sure=701.3s ortalama_hata_yuzde=18.835, n_bozulma=2, n_ornek_toplam=1200, sure_sn=700.9, yontem=sar, seed=2
+2026-12-23T11:17:32 BAŞLADI 20261223-111732_h06_tent2_s2 pid=41928 varyant=h06_tent2 seed=2
+2026-12-23T11:30:56 BİTTİ 20261223-111732_h06_tent2_s2 rc=0 sure=804.7s ortalama_hata_yuzde=19.0, n_bozulma=2, n_ornek_toplam=1200, sure_sn=804.2, yontem=tent, seed=2
+2026-12-23T11:30:57 BAŞLADI 20261223-113057_h04_tent3k_s2 pid=5304 varyant=h04_tent3k seed=2
+2026-12-23T11:39:47 BİTTİ 20261223-113057_h04_tent3k_s2 rc=0 sure=529.7s ortalama_hata_yuzde=19.0, n_bozulma=2, n_ornek_toplam=1200, sure_sn=529.3, yontem=tent, seed=2
+2026-12-23T11:39:47 BAŞLADI 20261223-113947_h04_eta3k_s2 pid=33344 varyant=h04_eta3k seed=2
+2026-12-23T11:45:49 BİTTİ 20261223-113947_h04_eta3k_s2 rc=0 sure=361.6s ortalama_hata_yuzde=18.92, n_bozulma=2, n_ornek_toplam=1200, sure_sn=361.2, yontem=eta, seed=2
+2026-12-23T11:45:50 AŞAMA-GEÇTİ k4-r2b asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r2b-asama2.md
+2026-12-23T11:45:50 AŞAMA-BAŞLADI k4-r2b asama=3 kosum=12
+2026-12-23T11:45:50 BAŞLADI 20261223-114550_h05_sar_s1 pid=31576 varyant=h05_sar seed=1
+2026-12-23T11:59:36 BİTTİ 20261223-114550_h05_sar_s1 rc=0 sure=825.7s ortalama_hata_yuzde=16.525, n_bozulma=4, n_ornek_toplam=4000, sure_sn=825.5, yontem=sar, seed=1
+2026-12-23T11:59:36 BAŞLADI 20261223-115936_h06_tent2_s1 pid=10292 varyant=h06_tent2 seed=1
+2026-12-23T12:12:40 BİTTİ 20261223-115936_h06_tent2_s1 rc=0 sure=784.3s ortalama_hata_yuzde=16.175, n_bozulma=4, n_ornek_toplam=4000, sure_sn=784.2, yontem=tent, seed=1
+2026-12-23T12:12:41 BAŞLADI 20261223-121240_h04_tent3k_s1 pid=38788 varyant=h04_tent3k seed=1
+2026-12-23T12:31:43 BİTTİ 20261223-121240_h04_tent3k_s1 rc=0 sure=1142.1s ortalama_hata_yuzde=15.7675, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1142.0, yontem=tent, seed=1
+2026-12-23T12:31:43 BAŞLADI 20261223-123143_h04_eta3k_s1 pid=29592 varyant=h04_eta3k seed=1
+2026-12-23T12:51:04 BİTTİ 20261223-123143_h04_eta3k_s1 rc=0 sure=1161.5s ortalama_hata_yuzde=15.6575, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1161.4, yontem=eta, seed=1
+2026-12-23T12:51:05 BAŞLADI 20261223-125104_h05_sar_s2 pid=32412 varyant=h05_sar seed=2
+2026-12-23T13:04:34 BİTTİ 20261223-125104_h05_sar_s2 rc=0 sure=809.4s ortalama_hata_yuzde=15.725, n_bozulma=4, n_ornek_toplam=4000, sure_sn=809.3, yontem=sar, seed=2
+2026-12-23T13:04:34 BAŞLADI 20261223-130434_h06_tent2_s2 pid=40768 varyant=h06_tent2 seed=2
+2026-12-23T13:18:04 BİTTİ 20261223-130434_h06_tent2_s2 rc=0 sure=809.7s ortalama_hata_yuzde=15.45, n_bozulma=4, n_ornek_toplam=4000, sure_sn=809.6, yontem=tent, seed=2
+2026-12-23T13:18:04 BAŞLADI 20261223-131804_h04_tent3k_s2 pid=23872 varyant=h04_tent3k seed=2
+2026-12-23T13:37:33 BİTTİ 20261223-131804_h04_tent3k_s2 rc=0 sure=1168.6s ortalama_hata_yuzde=14.7075, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1168.3, yontem=tent, seed=2
+2026-12-23T13:37:33 BAŞLADI 20261223-133733_h04_eta3k_s2 pid=15984 varyant=h04_eta3k seed=2
+2026-12-23T13:56:58 BİTTİ 20261223-133733_h04_eta3k_s2 rc=0 sure=1165.3s ortalama_hata_yuzde=14.4825, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1165.2, yontem=eta, seed=2
+2026-12-23T13:56:58 BAŞLADI 20261223-135658_h05_sar_s3 pid=5788 varyant=h05_sar seed=3
+2026-12-23T14:10:13 BİTTİ 20261223-135658_h05_sar_s3 rc=0 sure=794.3s ortalama_hata_yuzde=16.0, n_bozulma=4, n_ornek_toplam=4000, sure_sn=794.2, yontem=sar, seed=3
+2026-12-23T14:10:13 BAŞLADI 20261223-141013_h06_tent2_s3 pid=41052 varyant=h06_tent2 seed=3
+2026-12-23T14:23:33 BİTTİ 20261223-141013_h06_tent2_s3 rc=0 sure=800.1s ortalama_hata_yuzde=15.9, n_bozulma=4, n_ornek_toplam=4000, sure_sn=800.0, yontem=tent, seed=3
+2026-12-23T14:23:33 BAŞLADI 20261223-142333_h04_tent3k_s3 pid=10228 varyant=h04_tent3k seed=3
+2026-12-23T14:42:53 BİTTİ 20261223-142333_h04_tent3k_s3 rc=0 sure=1160.1s ortalama_hata_yuzde=15.5275, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1159.9, yontem=tent, seed=3
+2026-12-23T14:42:53 BAŞLADI 20261223-144253_h04_eta3k_s3 pid=31384 varyant=h04_eta3k seed=3
+2026-12-23T15:02:38 BİTTİ 20261223-144253_h04_eta3k_s3 rc=0 sure=1184.6s ortalama_hata_yuzde=15.375, n_bozulma=4, n_ornek_toplam=12000, sure_sn=1184.5, yontem=eta, seed=3
+2026-12-23T15:02:43 KUYRUK-BİTTİ k4-r2b basarili=24/24 sure=16784.0s
+2026-12-23T16:07:21 KUYRUK-BAŞLADI k4-r3 toplam=18 paralel=1 pid=33776 kademeli=1,2,3
+2026-12-23T16:07:21 AŞAMA-BAŞLADI k4-r3 asama=1 kosum=3
+2026-12-23T16:07:21 BAŞLADI 20261223-160721_h07_bn1_s1 pid=31336 varyant=h07_bn1 seed=1
+2026-12-23T16:07:53 BİTTİ 20261223-160721_h07_bn1_s1 rc=0 sure=31.8s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=31.6, yontem=norm_test, seed=1
+2026-12-23T16:07:53 BAŞLADI 20261223-160753_h07_tent_s1 pid=22856 varyant=h07_tent seed=1
+2026-12-23T16:08:34 BİTTİ 20261223-160753_h07_tent_s1 rc=0 sure=40.5s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=40.3, yontem=tent, seed=1
+2026-12-23T16:08:34 BAŞLADI 20261223-160834_h07_eta_s1 pid=33856 varyant=h07_eta seed=1
+2026-12-23T16:09:38 BİTTİ 20261223-160834_h07_eta_s1 rc=0 sure=64.5s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=64.3, yontem=eta, seed=1
+2026-12-23T16:09:39 AŞAMA-GEÇTİ k4-r3 asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r3-asama1.md
+2026-12-23T16:09:39 AŞAMA-BAŞLADI k4-r3 asama=2 kosum=6
+2026-12-23T16:09:39 BAŞLADI 20261223-160939_h07_bn1_s1 pid=40408 varyant=h07_bn1 seed=1
+2026-12-23T16:12:57 BİTTİ 20261223-160939_h07_bn1_s1 rc=0 sure=197.8s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=197.6, yontem=norm_test, seed=1
+2026-12-23T16:12:57 BAŞLADI 20261223-161257_h07_tent_s1 pid=17920 varyant=h07_tent seed=1
+2026-12-23T16:19:43 BİTTİ 20261223-161257_h07_tent_s1 rc=0 sure=405.6s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=405.2, yontem=tent, seed=1
+2026-12-23T16:19:43 BAŞLADI 20261223-161943_h07_eta_s1 pid=27612 varyant=h07_eta seed=1
+2026-12-23T16:26:24 BİTTİ 20261223-161943_h07_eta_s1 rc=0 sure=400.8s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=400.5, yontem=eta, seed=1
+2026-12-23T16:26:25 BAŞLADI 20261223-162624_h07_bn1_s2 pid=24292 varyant=h07_bn1 seed=2
+2026-12-23T16:28:28 BİTTİ 20261223-162624_h07_bn1_s2 rc=0 sure=123.7s ortalama_hata_yuzde=18.835, n_bozulma=2, n_ornek_toplam=1200, sure_sn=123.3, yontem=norm_test, seed=2
+2026-12-23T16:28:28 BAŞLADI 20261223-162828_h07_tent_s2 pid=16500 varyant=h07_tent seed=2
+2026-12-23T16:31:41 BİTTİ 20261223-162828_h07_tent_s2 rc=0 sure=192.8s ortalama_hata_yuzde=19.0, n_bozulma=2, n_ornek_toplam=1200, sure_sn=192.7, yontem=tent, seed=2
+2026-12-23T16:31:41 BAŞLADI 20261223-163141_h07_eta_s2 pid=32996 varyant=h07_eta seed=2
+2026-12-23T16:36:56 BİTTİ 20261223-163141_h07_eta_s2 rc=0 sure=314.7s ortalama_hata_yuzde=18.92, n_bozulma=2, n_ornek_toplam=1200, sure_sn=314.6, yontem=eta, seed=2
+2026-12-23T16:36:57 AŞAMA-GEÇTİ k4-r3 asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k4-r3-asama2.md
+2026-12-23T16:36:57 AŞAMA-BAŞLADI k4-r3 asama=3 kosum=9
+2026-12-23T16:36:57 BAŞLADI 20261223-163657_h07_bn1_s1 pid=26680 varyant=h07_bn1 seed=1
+2026-12-23T17:24:27 BİTTİ 20261223-163657_h07_bn1_s1 rc=0 sure=2849.5s ortalama_hata_yuzde=16.4275, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2849.2, yontem=norm_test, seed=1
+2026-12-23T17:24:27 BAŞLADI 20261223-172427_h07_tent_s1 pid=26432 varyant=h07_tent seed=1
+2026-12-23T17:41:23 YETİM-DAMGA 20261223-172427_h07_tent_s1 rc=96
+2026-12-24T10:52:15 KUYRUK-BAŞLADI k4-r3-v2 toplam=8 paralel=1 pid=41424 kademeli=3
+2026-12-24T10:52:15 AŞAMA-BAŞLADI k4-r3-v2 asama=3 kosum=8
+2026-12-24T10:52:15 BAŞLADI 20261224-105215_h07_tent_s1 pid=42440 varyant=h07_tent seed=1
+2026-12-24T11:30:03 BİTTİ 20261224-105215_h07_tent_s1 rc=0 sure=2268.1s ortalama_hata_yuzde=15.0925, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2268.0, yontem=tent, seed=1
+2026-12-24T11:30:03 BAŞLADI 20261224-113003_h07_eta_s1 pid=39152 varyant=h07_eta seed=1
+2026-12-24T12:08:09 BİTTİ 20261224-113003_h07_eta_s1 rc=0 sure=2285.5s ortalama_hata_yuzde=15.1775, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2285.6, yontem=eta, seed=1
+2026-12-24T12:08:09 BAŞLADI 20261224-120809_h07_bn1_s2 pid=13480 varyant=h07_bn1 seed=2
+2026-12-24T12:26:07 BİTTİ 20261224-120809_h07_bn1_s2 rc=0 sure=1078.0s ortalama_hata_yuzde=15.56, n_bozulma=4, n_ornek_toplam=24000, sure_sn=1078.0, yontem=norm_test, seed=2
+2026-12-24T12:26:07 BAŞLADI 20261224-122607_h07_tent_s2 pid=27560 varyant=h07_tent seed=2
+2026-12-24T13:02:15 BİTTİ 20261224-122607_h07_tent_s2 rc=0 sure=2168.2s ortalama_hata_yuzde=14.4, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2168.2, yontem=tent, seed=2
+2026-12-24T13:02:15 BAŞLADI 20261224-130215_h07_eta_s2 pid=29604 varyant=h07_eta seed=2
+2026-12-24T13:38:58 BİTTİ 20261224-130215_h07_eta_s2 rc=0 sure=2202.7s ortalama_hata_yuzde=13.8675, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2202.6, yontem=eta, seed=2
+2026-12-24T13:38:58 BAŞLADI 20261224-133858_h07_bn1_s3 pid=42628 varyant=h07_bn1 seed=3
+2026-12-24T13:56:59 BİTTİ 20261224-133858_h07_bn1_s3 rc=0 sure=1081.2s ortalama_hata_yuzde=16.0375, n_bozulma=4, n_ornek_toplam=24000, sure_sn=1081.1, yontem=norm_test, seed=3
+2026-12-24T13:57:00 BAŞLADI 20261224-135659_h07_tent_s3 pid=42464 varyant=h07_tent seed=3
+2026-12-24T14:34:13 BİTTİ 20261224-135659_h07_tent_s3 rc=0 sure=2233.1s ortalama_hata_yuzde=14.7825, n_bozulma=4, n_ornek_toplam=24000, sure_sn=2233.0, yontem=tent, seed=3
+2026-12-24T14:34:13 BAŞLADI 20261224-143413_h07_eta_s3 pid=34840 varyant=h07_eta seed=3
+2026-12-24T16:14:21 BİTTİ 20261224-143413_h07_eta_s3 rc=0 sure=6007.4s ortalama_hata_yuzde=14.69, n_bozulma=4, n_ornek_toplam=24000, sure_sn=6007.1, yontem=eta, seed=3
+2026-12-24T16:14:32 KUYRUK-BİTTİ k4-r3-v2 basarili=8/8 sure=19325.8s
+2026-12-24T16:17:10 KUYRUK-BAŞLADI k5-test toplam=24 paralel=1 pid=9088 kademeli=1,2,3
+2026-12-24T16:17:10 AŞAMA-BAŞLADI k5-test asama=1 kosum=4
+2026-12-24T16:17:10 BAŞLADI 20261224-161710_h08_bn1_s1 pid=32704 varyant=h08_bn1 seed=1
+2026-12-24T16:17:38 BİTTİ 20261224-161710_h08_bn1_s1 rc=0 sure=27.4s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=27.3, yontem=norm_test, seed=1
+2026-12-24T16:17:38 BAŞLADI 20261224-161738_h08_tent_s1 pid=7088 varyant=h08_tent seed=1
+2026-12-24T16:18:20 BİTTİ 20261224-161738_h08_tent_s1 rc=0 sure=41.9s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=41.7, yontem=tent, seed=1
+2026-12-24T16:18:20 BAŞLADI 20261224-161820_h08_eta_s1 pid=21436 varyant=h08_eta seed=1
+2026-12-24T16:18:58 BİTTİ 20261224-161820_h08_eta_s1 rc=0 sure=38.2s ortalama_hata_yuzde=27.5, n_bozulma=1, n_ornek_toplam=200, sure_sn=38.1, yontem=eta, seed=1
+2026-12-24T16:18:58 BAŞLADI 20261224-161858_h08_ema_s1 pid=34372 varyant=h08_ema seed=1
+2026-12-24T16:19:35 BİTTİ 20261224-161858_h08_ema_s1 rc=0 sure=37.0s ortalama_hata_yuzde=54.0, n_bozulma=1, n_ornek_toplam=200, sure_sn=36.9, yontem=norm_ema, seed=1
+2026-12-24T16:19:35 AŞAMA-GEÇTİ k5-test asama=1 rc=0 rapor=<WS>\sonuclar\beklenti-k5-test-asama1.md
+2026-12-24T16:19:35 AŞAMA-BAŞLADI k5-test asama=2 kosum=8
+2026-12-24T16:19:36 BAŞLADI 20261224-161936_h08_bn1_s1 pid=9068 varyant=h08_bn1 seed=1
+2026-12-24T16:21:04 BİTTİ 20261224-161936_h08_bn1_s1 rc=0 sure=88.6s ortalama_hata_yuzde=22.42, n_bozulma=2, n_ornek_toplam=1200, sure_sn=88.4, yontem=norm_test, seed=1
+2026-12-24T16:21:04 BAŞLADI 20261224-162104_h08_tent_s1 pid=16872 varyant=h08_tent seed=1
+2026-12-24T16:23:32 BİTTİ 20261224-162104_h08_tent_s1 rc=0 sure=148.1s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=148.0, yontem=tent, seed=1
+2026-12-24T16:23:33 BAŞLADI 20261224-162332_h08_eta_s1 pid=27544 varyant=h08_eta seed=1
+2026-12-24T16:25:59 BİTTİ 20261224-162332_h08_eta_s1 rc=0 sure=146.0s ortalama_hata_yuzde=22.085, n_bozulma=2, n_ornek_toplam=1200, sure_sn=145.9, yontem=eta, seed=1
+2026-12-24T16:25:59 BAŞLADI 20261224-162559_h08_ema_s1 pid=41564 varyant=h08_ema seed=1
+2026-12-24T16:28:28 BİTTİ 20261224-162559_h08_ema_s1 rc=0 sure=149.2s ortalama_hata_yuzde=61.335, n_bozulma=2, n_ornek_toplam=1200, sure_sn=149.1, yontem=norm_ema, seed=1
+2026-12-24T16:28:28 BAŞLADI 20261224-162828_h08_bn1_s2 pid=41280 varyant=h08_bn1 seed=2
+2026-12-24T16:30:07 BİTTİ 20261224-162828_h08_bn1_s2 rc=0 sure=99.1s ortalama_hata_yuzde=18.835, n_bozulma=2, n_ornek_toplam=1200, sure_sn=98.9, yontem=norm_test, seed=2
+2026-12-24T16:30:07 BAŞLADI 20261224-163007_h08_tent_s2 pid=616 varyant=h08_tent seed=2
+2026-12-24T16:32:45 BİTTİ 20261224-163007_h08_tent_s2 rc=0 sure=157.1s ortalama_hata_yuzde=19.0, n_bozulma=2, n_ornek_toplam=1200, sure_sn=157.0, yontem=tent, seed=2
+2026-12-24T16:32:45 BAŞLADI 20261224-163245_h08_eta_s2 pid=35520 varyant=h08_eta seed=2
+2026-12-24T16:35:13 BİTTİ 20261224-163245_h08_eta_s2 rc=0 sure=148.4s ortalama_hata_yuzde=18.92, n_bozulma=2, n_ornek_toplam=1200, sure_sn=148.3, yontem=eta, seed=2
+2026-12-24T16:35:13 BAŞLADI 20261224-163513_h08_ema_s2 pid=33588 varyant=h08_ema seed=2
+2026-12-24T16:37:33 BİTTİ 20261224-163513_h08_ema_s2 rc=0 sure=139.5s ortalama_hata_yuzde=61.75, n_bozulma=2, n_ornek_toplam=1200, sure_sn=139.4, yontem=norm_ema, seed=2
+2026-12-24T16:37:34 AŞAMA-GEÇTİ k5-test asama=2 rc=0 rapor=<WS>\sonuclar\beklenti-k5-test-asama2.md
+2026-12-24T16:37:34 AŞAMA-BAŞLADI k5-test asama=3 kosum=12
+2026-12-24T16:37:34 BAŞLADI 20261224-163734_h08_bn1_s1 pid=34336 varyant=h08_bn1 seed=1
+2026-12-24T17:15:34 BİTTİ 20261224-163734_h08_bn1_s1 rc=0 sure=2280.6s ortalama_hata_yuzde=21.112, n_bozulma=15, n_ornek_toplam=45000, sure_sn=2280.5, yontem=norm_test, seed=1
+2026-12-24T17:15:34 BAŞLADI 20261224-171534_h08_tent_s1 pid=21292 varyant=h08_tent seed=1
+2026-12-24T17:56:45 YETİM-DAMGA 20261224-171534_h08_tent_s1 rc=96
+2026-12-25T10:17:43 KUYRUK-BAŞLADI k5-test-v2 toplam=11 paralel=1 pid=560 kademeli=3
+2026-12-25T10:17:43 AŞAMA-BAŞLADI k5-test-v2 asama=3 kosum=11
+2026-12-25T10:17:43 BAŞLADI 20261225-101743_h08_tent_s1 pid=41056 varyant=h08_tent seed=1
+2026-12-25T11:28:23 BİTTİ 20261225-101743_h08_tent_s1 rc=0 sure=4240.3s ortalama_hata_yuzde=20.0087, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4240.0, yontem=tent, seed=1
+2026-12-25T11:28:24 BAŞLADI 20261225-112823_h08_eta_s1 pid=4112 varyant=h08_eta seed=1
+2026-12-25T12:38:22 BİTTİ 20261225-112823_h08_eta_s1 rc=0 sure=4198.6s ortalama_hata_yuzde=18.774, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4198.5, yontem=eta, seed=1
+2026-12-25T12:38:22 BAŞLADI 20261225-123822_h08_bn1_s2 pid=25248 varyant=h08_bn1 seed=2
+2026-12-25T13:14:33 BİTTİ 20261225-123822_h08_bn1_s2 rc=0 sure=2170.6s ortalama_hata_yuzde=19.8713, n_bozulma=15, n_ornek_toplam=45000, sure_sn=2170.5, yontem=norm_test, seed=2
+2026-12-25T13:14:33 BAŞLADI 20261225-131433_h08_tent_s2 pid=38416 varyant=h08_tent seed=2
+2026-12-25T14:26:56 BİTTİ 20261225-131433_h08_tent_s2 rc=0 sure=4342.5s ortalama_hata_yuzde=17.674, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4342.4, yontem=tent, seed=2
+2026-12-25T14:26:56 BAŞLADI 20261225-142656_h08_eta_s2 pid=36496 varyant=h08_eta seed=2
+2026-12-25T16:15:31 BİTTİ 20261225-142656_h08_eta_s2 rc=0 sure=6515.0s ortalama_hata_yuzde=17.0087, n_bozulma=15, n_ornek_toplam=45000, sure_sn=6514.9, yontem=eta, seed=2
+2026-12-25T16:15:31 BAŞLADI 20261225-161531_h08_bn1_s3 pid=31376 varyant=h08_bn1 seed=3
+2026-12-25T17:32:44 BİTTİ 20261225-161531_h08_bn1_s3 rc=0 sure=4633.1s ortalama_hata_yuzde=20.652, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4632.7, yontem=norm_test, seed=3
+2026-12-25T17:32:45 BAŞLADI 20261225-173244_h08_tent_s3 pid=41600 varyant=h08_tent seed=3
+2026-12-25T17:51:50 YETİM-DAMGA 20261225-173244_h08_tent_s3 rc=96
+2026-12-26T22:24:36 KUYRUK-BAŞLADI k5-test-v3 toplam=5 paralel=1 pid=22488 kademeli=3
+2026-12-26T22:24:36 AŞAMA-BAŞLADI k5-test-v3 asama=3 kosum=5
+2026-12-26T22:24:36 BAŞLADI 20261226-222436_h08_tent_s3 pid=39188 varyant=h08_tent seed=3
+2026-12-26T23:36:50 BİTTİ 20261226-222436_h08_tent_s3 rc=0 sure=4333.6s ortalama_hata_yuzde=18.326, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4333.1, yontem=tent, seed=3
+2026-12-26T23:36:50 BAŞLADI 20261226-233650_h08_eta_s3 pid=17788 varyant=h08_eta seed=3
+2026-12-27T00:45:18 BİTTİ 20261226-233650_h08_eta_s3 rc=0 sure=4108.6s ortalama_hata_yuzde=18.028, n_bozulma=15, n_ornek_toplam=45000, sure_sn=4108.5, yontem=eta, seed=3
+2026-12-27T00:45:19 BAŞLADI 20261227-004518_h08_ema_s1 pid=41032 varyant=h08_ema seed=1
+2026-12-27T01:48:52 BİTTİ 20261227-004518_h08_ema_s1 rc=0 sure=3813.4s ortalama_hata_yuzde=29.4787, n_bozulma=15, n_ornek_toplam=45000, sure_sn=3813.2, yontem=norm_ema, seed=1
+2026-12-27T01:48:52 BAŞLADI 20261227-014852_h08_ema_s2 pid=42292 varyant=h08_ema seed=2
+2026-12-27T02:52:24 BİTTİ 20261227-014852_h08_ema_s2 rc=0 sure=3811.7s ortalama_hata_yuzde=28.43, n_bozulma=15, n_ornek_toplam=45000, sure_sn=3811.6, yontem=norm_ema, seed=2
+2026-12-27T02:52:24 BAŞLADI 20261227-025224_h08_ema_s3 pid=17056 varyant=h08_ema seed=3
+2026-12-27T03:55:51 BİTTİ 20261227-025224_h08_ema_s3 rc=0 sure=3807.3s ortalama_hata_yuzde=29.11, n_bozulma=15, n_ornek_toplam=45000, sure_sn=3807.2, yontem=norm_ema, seed=3
+2026-12-27T03:55:53 KUYRUK-BİTTİ k5-test-v3 basarili=5/5 sure=19875.6s
+2026-12-27T10:11:58 BAŞLADI 20261227-101158_h09_fisher_tani_s1 pid=8892 varyant=h09_fisher_tani seed=1
+2026-12-27T10:25:54 BİTTİ 20261227-101158_h09_fisher_tani_s1 rc=0 sure=836.2s ortalama_hata_yuzde=16.175, n_bozulma=4, n_ornek_toplam=4000, sure_sn=836.0, yontem=eata_fisher_tani, seed=1

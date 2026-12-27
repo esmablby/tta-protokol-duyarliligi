@@ -1,0 +1,38 @@
+{
+  "kategori": {
+    "id": "tta",
+    "no": "02b",
+    "name": "Görü Robustluğu: Test-Zamanı Adaptasyon"
+  },
+  "konu": {
+    "id": "tta-2",
+    "code": "2b.2",
+    "title": "Eşit Bütçede Adil Karşılaştırma: Modern TTA Yöntemlerinin Birleşik Değerlendirmesi",
+    "titleEn": "A Unified Fair Comparison of Test-Time Adaptation Methods under Matched Budgets",
+    "dataset": {
+      "name": "CIFAR-10-C / CIFAR-100-C",
+      "detail": "Aynı robustness ailesi · otomatik indirme",
+      "url": "https://github.com/mariodoebler/test-time-adaptation"
+    },
+    "baseline": {
+      "name": "Çok yöntemli TTA kütüphanesi",
+      "code": "mariodoebler/test-time-adaptation (birden çok TTA yöntemi tek çatıda)",
+      "result": "Literatürdeki karşılaştırmalar çoğunlukla eşitsiz bütçeyle yapılıyor — düzeltilecek açık"
+    },
+    "target": "Aynı adaptasyon bütçesinde (aynı güncelleme sayısı, aynı batch) adil sıralama + küçük hibrit",
+    "metric": "Ortalama hata oranı",
+    "strategy": [
+      "Ajan kütüphanedeki tüm yöntemleri aynı bütçeyle koşar",
+      "Güncelleme sayısı ve batch boyutunu sabitleyerek adil protokol kurar",
+      "Norm + seçici entropi hibrit varyantı önerir",
+      "Yöntem × bozulma grubu etkileşim analizi",
+      "Katkı: adil protokol tablosu + hibrit yöntem"
+    ],
+    "gpu": "8GB · Colab uygun",
+    "system": "Ubuntu 22.04 · repo requirements.txt pinlenmeli",
+    "duration": "2–3 hafta (yöntem başına dakikalar; matris birkaç saat)",
+    "difficulty": 2,
+    "publishTarget": "Bildiri",
+    "orchFit": "Çok yüksek"
+  }
+}

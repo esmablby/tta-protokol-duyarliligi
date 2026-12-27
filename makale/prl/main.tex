@@ -1,0 +1,177 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+
+\definecolor{figIyi}{RGB}{0,84,159}
+\definecolor{figGri}{RGB}{120,120,120}
+\newcommand{\figdatayolu}{figures/data}
+
+\biboptions{sort&compress}
+\journal{Pattern Recognition Letters}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Test-time adaptation gain depends on stream length: a pre-registered sensitivity analysis on CIFAR-10-C}
+
+\author[1]{Esmanur Balıbey\corref{cor1}}
+\ead{250801013@ostimteknik.edu.tr}
+\author[1]{İlker Yoncacı}
+\ead{ilker.yoncaci@ostimteknik.edu.tr}
+\cortext[cor1]{Corresponding author}
+
+\affiliation[1]{organization={Ostim Technical University},
+  addressline={OSTİM, 100. Yıl Bulvarı, 55/F},
+  city={Yenimahalle, Ankara},
+  postcode={06374},
+  country={Türkiye}}
+
+\begin{abstract}
+Test-time adaptation (TTA) updates a model from an unlabeled test stream. Under a limited compute budget, evaluations often subsample each corruption, that is, shorten the stream, yet the sensitivity of TTA gain to stream length is rarely measured directly. We study it on CIFAR-10-C with a WRN-28-10 model, on CPU only, using the unmodified code of an open benchmark library and a pre-registered protocol: single-variable hypothesis cards, a validation zone of four corruptions absent from the test stream, and a test stream opened for the final evaluation only after the settings were frozen. We compare BN-1 (normalization with test-batch statistics), TENT, ETA/EATA, SAR and EMA-BN while varying the number of images per corruption $n$. On validation, the gain over BN-1 grows with $n$: for TENT $+0.28$, $+0.76$ and $+1.25$ error points at $n{=}1000$, $3000$ and $6000$, and for ETA $+0.26$, $+0.93$ and $+1.43$. On the test stream at $n{=}3000$, error is 20.55\% for BN-1, 18.67\% for TENT (gain $+1.88$, 95\% CI $+0.21$ to $+3.54$) and 17.94\% for ETA ($+2.61$, $+1.96$ to $+3.26$); three seeds, exploratory. With default settings SAR reduces to BN-1, ETA equals EATA, and EMA-BN is worse than BN-1. We propose no new method. The relation to full-length streams was not measured, so $n$ and the subsampling scheme should be reported with TTA results.
+\end{abstract}
+
+\begin{keyword}
+Test-time adaptation \sep Distribution shift \sep Robustness \sep Evaluation protocol \sep Reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Deep classifiers lose accuracy when test data drift from the training distribution. On the 15 corruptions of CIFAR-10-C at severity 5 \cite{hendrycks_2019_corruptions}, the standard RobustBench Wide ResNet (WRN-28-10) \cite{croce_2021_robustbench,zagoruyko_2016_wrn} has a mean error of 43.51\% in our measurement without adaptation; when batch normalization (BN) statistics are computed from the test batch alone, error falls to 20.35\%. Test-time adaptation (TTA) turns this observation into a method: the model is updated during inference, without labels, from the incoming test stream \cite{wang_2021_tent,liang_2024_survey}. In the continual protocol, corruptions follow one another without announced boundaries and the model is never reset \cite{wang_2022_cotta}; this setting on CIFAR-10-C is a common benchmark \cite{dobler_2023_rmt,marsden_2024_roid}.
+
+The value of a TTA method is usually reported as a gain over a strong reference. Ours is BN-1, which normalizes each batch with its own statistics and updates nothing \cite{schneider_2020_adabn,nado_2020_predbn}. We define the gain as $G=\text{error}(\text{BN-1})-\text{error}(\text{method})$ in percentage points; positive $G$ means fewer errors. The BN-1 prediction for a batch depends on that batch only, so BN-1 is independent of stream length by construction. Entropy-based methods such as TENT \cite{wang_2021_tent}, EATA \cite{niu_2022_eata} and SAR \cite{niu_2023_sar} instead accumulate updates of the normalization-layer affine parameters along the stream, and they predict the first batches of each corruption with a model not yet adapted to it. $G$ can therefore depend on the number of images per corruption $n$, the stream length. The question is practical: the benchmark library we use can subsample each corruption to a requested size \cite{dobler_2025_repo}, and a compute-limited study may be tempted to shrink $n$.
+
+That evaluation protocols change TTA conclusions is not new. TTAB shows that method success is sensitive to settings such as learning rate and number of steps \cite{zhao_2023_pitfalls}; with hyperparameters chosen by unlabeled criteria, some recent methods fall behind older ones \cite{cygert_2024_realistic}. Protocols that charge compute time make slow methods miss batches and change rankings \cite{alfarra_2024_timeconstraints,sreeram_2026_tempora}. The closest results on stream length come from two directions: in EATA's own experiments, on a single ImageNet-C corruption, the gain shrinks as the number of test samples decreases \cite{niu_2022_eata}; on very long streams most methods collapse below the unadapted model \cite{press_2023_rdumb,hoang_2024_petta}. The closest setting to ours asks under which conditions methods help or hurt with the same data, model and batch size, but evaluates every condition on the full stream and does not vary its length \cite{majumdar_2026_condition}. To our knowledge, no study sweeps the per-corruption stream length in the continual protocol, in a pre-registered way, to give the paired-gain curve against BN-1.
+
+We address this question without proposing a method. BN-1, TENT, EATA and its Fisher-free variant ETA \cite{niu_2022_eata}, SAR, and EMA-BN (which accumulates BN statistics across batches with an exponential moving average) are run with the unmodified code of an open-source library \cite{dobler_2025_repo} in the continual protocol, at severity 5 and batch size 200, on CPU only. All choices are made in a validation zone of four extra CIFAR-10-C corruptions that are absent from the test stream. Each experiment is a pre-registered card that changes one variable; the 15-corruption test stream is opened, apart from a replication step, only after the settings are frozen. Gains are paired with BN-1 by seed. Our contributions are:
+\begin{itemize}
+\item A documented, pre-registered CPU protocol with unmodified rival code, a validation zone and a test lock (143 stamped runs, about 37 CPU-hours).
+\item Evidence that the paired gain over BN-1 grows with stream length on validation (Fig.~\ref{fig:hero}) and repeats on the test stream at $n{=}3000$.
+\item Three method-level observations: SAR reduces to BN-1 under default settings; ETA equals EATA, because the Fisher penalty gradient is below $10^{-6}$ of the entropy gradient in this short-stream setting; EMA-BN is worse than BN-1 at every length tested.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_hero_prl.tex}
+\caption{Paired gain $G$ over BN-1 against stream length $n$. Lines: validation zone, mean of three seeds, bars give the seed minimum and maximum. Filled diamonds: test stream at $n{=}3000$. Open diamonds: replication on the test stream at $n{=}1000$ (EATA for the blue marker), unpaired because the BN-1 reference is a single-seed full-length run; context only. Gray: TENT; blue: ETA/EATA.}
+\label{fig:hero}
+\end{figure}
+
+\section{Related work}
+
+TENT updates only the affine parameters of BN layers by minimizing the prediction entropy of the test batch \cite{wang_2021_tent}. EATA selects reliable and non-redundant samples and adds a Fisher-weighted regularizer that limits forgetting; the version without the regularizer is called ETA \cite{niu_2022_eata}. SAR filters samples with large gradients, uses sharpness-aware minimization, and resets the model when the moving average of the entropy falls below a threshold; its original experiments are on ImageNet-C \cite{niu_2023_sar}. In the continual setting, CoTTA limits error accumulation with a weight-averaged teacher, augmentation averaging and stochastic restoration \cite{wang_2022_cotta}, and RMT and ROID make the mean teacher and weight ensembling more robust \cite{dobler_2023_rmt,marsden_2024_roid}. A survey covers the field more broadly \cite{liang_2024_survey}.
+
+Two recent methods published in this journal address TTA as well. Zeng et al.\ build on the pseudo-label view of TENT, use the classes the model finds least probable as ``complementary labels'', and evaluate on CIFAR-10-C both with a reset after each corruption and in the continual setting \cite{zeng_2024_complementary}; our study keeps to the continual setting and varies the stream length inside it. Lee et al.\ propose class-wise prototype-based adaptation \cite{lee_2025_prototypical}. Unlike these studies, we propose no method; we measure how the gain of existing methods depends on stream length.
+
+\section{Protocol}
+
+\subsection{Setting and metric}
+
+The source model is the RobustBench \texttt{Standard} WRN-28-10 trained on clean CIFAR-10 \cite{zagoruyko_2016_wrn,croce_2021_robustbench}. At test time it processes an unlabeled stream of $K$ corruption types (CIFAR-10-C, severity 5) in a fixed order. From each corruption we take $n$ images, delivered in batches of $B{=}200$. The setting is continual: the model is not reset at corruption boundaries and does not know the corruption identity. Each batch is predicted in the same forward pass before its update, so the error is online. For $n<10000$, a random subsample of the 10,000 images of each corruption is drawn; seed $s$ determines both the subsample and the order within the stream through the library's random generator \cite{dobler_2025_repo}, so stream length and subsample size are the same variable here. With $e_m(c_k;n,s)$ the error of method $m$ on corruption $c_k$, the mean error is $\bar e_m(n,s)=\frac1K\sum_{k=1}^{K}e_m(c_k;n,s)$, and the paired gain is
+\begin{equation}
+G_m(n)=\frac1S\sum_{s=1}^{S}\bigl[\bar e_{\text{BN-1}}(n,s)-\bar e_m(n,s)\bigr],\quad S{=}3 .
+\end{equation}
+BN-1 is the reference because all entropy-based methods use its normalization, so $G$ isolates the contribution of parameter updates beyond statistics adaptation, and because BN-1 is deterministic for a given subsample, which removes subsample and order variance from the paired difference. Uncertainty is summarized with a paired $t$-test over seed differences (2 degrees of freedom; 95\% CI with $t_{0.975,2}{=}4.30$). Reported $p$-values are uncorrected and exploratory: with three seeds the power is low and normality cannot be checked.
+
+\subsection{Methods}
+
+All methods run from a pinned commit of the library with the default CIFAR-10-C hyperparameters, without modifying its code \cite{dobler_2025_repo}. BN-1 normalizes every BN layer with the current batch only. EMA-BN keeps an exponential moving average of BN statistics (momentum 0.1, a time constant of about 10 batches). TENT updates BN affine parameters with one Adam step (learning rate $10^{-3}$) per batch \cite{wang_2021_tent}. EATA adds sample filtering and a Fisher regularizer computed once from 2000 source images with weight 1.0; ETA is EATA with the weight set to 0, so it needs no source data \cite{niu_2022_eata}. SAR uses a two-step sharpness-aware update and resets the model when the entropy average drops below 0.2 \cite{niu_2023_sar}. TENT, ETA and EATA spend one forward and one backward pass per batch, SAR twice that, and EMA-BN two forward passes. The pinned commit has an argument mismatch (\texttt{use\_clip}) that we fix at run time with a wrapper, leaving the library files untouched.
+
+\subsection{Validation zone, test lock and pre-registration}
+
+The test stream is the library's fixed sequence of 15 corruptions. The validation zone consists of four further CIFAR-10-C corruptions that are not in it (speckle noise, Gaussian blur, spatter, saturate), run with the same severity and protocol ($K{=}4$); all decisions, such as which card to open and which $n$ to try, were made there, so that no number on the test stream is the product of a selection on the same data. The two zones come from the same corruption families, so the zone is a separated part of the same family, not a different distribution. The test stream was used twice. First, in a replication step before the cards, Source and BN-1 ran on the full stream with one seed, and TENT and EATA ran at $n{=}1000$ with three seeds: Source (43.51\%) and BN-1 (20.35\%) match the literature within $\pm0.10$, TENT (19.66\%) is within a wide band, while EATA (19.18\%) lies outside its $\pm0.5$ tolerance around the literature range 17.9--18.5 and is kept as a known deviation. No setting was chosen from these runs; however, the EATA deviation motivated the stream-length question, and these gains became the comparison point of the final card. Second, once after freezing, BN-1, TENT, ETA and EMA-BN ran at $n{=}3000$ with three seeds, and no setting was changed afterwards. SAR and EATA were not rerun on the test stream.
+
+Every experiment started from a card written before the run, with the parent variant, the single changed variable, the expected effect interval, a suspicion threshold for results that look too good, a budget and a kill rule. Cards H00--H08 are pre-registered; H09, a diagnostic added after the decision, is not an evidence-collecting card. A three-stage gate (smoke, pre-flight, full) checked each run queue against the card's intervals, and all numbers reported come from the full stage. The search stopped when two consecutive rounds improved no card by more than 0.5 points over its parent. The budget was fixed at 40 CPU-hours before the study; 143 stamped runs used about 37.
+
+\section{Results}
+
+\subsection{Validation zone}
+
+\begin{table}[t]
+\caption{Validation zone: mean error [\%] (three seeds, $\pm$ std) for $n$ images per corruption; ``--'' not run. EATA equals ETA at $n{=}1000$ and SAR equals BN-1 at $n{=}1000$ in every corruption.}
+\label{tab:val}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Method & $n{=}1000$ & $n{=}3000$ & $n{=}6000$ \\
+\midrule
+Source & 42.56 $\pm$ 1.13 & -- & -- \\
+BN-1 & 16.08 $\pm$ 0.41 & 16.10 $\pm$ 0.54 & 16.01 $\pm$ 0.43 \\
+TENT & 15.80 $\pm$ 0.35 & 15.33 $\pm$ 0.56 & 14.76 $\pm$ 0.35 \\
+ETA (= EATA) & 15.83 $\pm$ 0.32 & 15.17 $\pm$ 0.61 & 14.58 $\pm$ 0.66 \\
+SAR & 16.08 $\pm$ 0.41 & -- & -- \\
+EMA-BN & 38.49 $\pm$ 0.36 & 32.21 $\pm$ 0.21 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The BN-1 error is nearly independent of $n$ (16.08, 16.10 and 16.01; Table~\ref{tab:val}), so the change in $G$ comes from the methods, not the reference. TENT improves from 15.80 to 14.76 and ETA from 15.83 to 14.58. The paired gain of TENT is $+0.28$ ($p{=}0.021$), $+0.76$ ($p{<}0.001$) and $+1.25$ ($p{=}0.002$) at $n{=}1000$, $3000$ and $6000$; that of ETA is $+0.26$ ($p{=}0.036$), $+0.93$ ($p{=}0.003$) and $+1.43$ ($p{=}0.009$). Because the seeds draw different subsamples at different $n$, these are independent repeats, not paired trajectories; their mean still increases with $n$ (Fig.~\ref{fig:hero}). A fit of $G\sim\ln n$ to the nine seed-level points has slope 0.53 points per $e$-fold for TENT (95\% CI 0.44--0.62) and 0.65 for ETA (0.50--0.80); no saturation is visible up to $n{=}6000$, but longer streams were not run. Most of the improvement comes from BN statistics alone: Source to BN-1 is 42.56 to 16.08, and entropy-based updates add at most 1.43 points on validation. The ETA$-$TENT difference changes sign ($-0.03$, $+0.16$, $+0.18$ points; $p{=}0.478$, $0.040$, $0.430$), so we do not rank the two methods.
+
+\subsection{Test stream}
+
+\begin{table}[t]
+\caption{Test stream, $n{=}3000$, 15 corruptions, three seeds: mean error [\%] $\pm$ std, gain $G$ over BN-1 with 95\% CI, uncorrected $p$, and time per image relative to BN-1 (seed median).}
+\label{tab:test}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Error & $G$ [95\% CI] & $p$ & Time \\
+\midrule
+BN-1 & 20.55 $\pm$ 0.63 & -- & -- & 1.00 \\
+TENT & 18.67 $\pm$ 1.20 & $+1.88$ [$+0.21$, $+3.54$] & 0.040 & 1.90 \\
+ETA & 17.94 $\pm$ 0.89 & $+2.61$ [$+1.96$, $+3.26$] & 0.003 & 1.84 \\
+EMA-BN & 29.01 $\pm$ 0.53 & $-8.46$ & $<$0.001 & 1.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:test} gives the final evaluation. The BN-1 error (20.55\%) lies in the pre-registered interval $[19.5,21.5]$ and close to the full-stream value 20.35\%, so subsampling did not move the reference level. TENT reduces error to 18.67\% (gain $+1.88$, inside the predicted $[+0.8,+2.0]$) and ETA to 17.94\% ($+2.61$, slightly above the predicted upper bound $+2.5$ but below the $+3.5$ suspicion threshold). Absolute error varies across seeds more than the methods differ (TENT: 20.01, 17.67, 18.33 for seeds 1--3), while the standard deviation of the paired gain is small (TENT 0.67, ETA 0.26): most variability comes from the subsample that every method sees alike. With four comparisons, a Holm correction raises the TENT $p$-value from 0.040 to about 0.08 and leaves ETA near 0.01, so the intervals are more informative than the $p$-values. The ETA$-$TENT difference is $+0.73$ points ($p{=}0.115$) and is not significant. The test gains at $n{=}3000$ exceed the validation gains at the same $n$, but the corruption sets differ and we do not compare magnitudes across zones. The replication gains at $n{=}1000$ ($+0.69$ for TENT, $+1.17$ for EATA) are below the $n{=}3000$ gains but are unpaired and serve as context only.
+
+By corruption (seed means, no per-corruption test), ETA has lower error than BN-1 on all 15 corruptions and TENT on 14, brightness being the exception (8.63\% for TENT against 8.24\% for BN-1). The largest gains are on JPEG compression (27.27\% for BN-1, 22.36\% for TENT, 21.15\% for ETA), impulse noise, glass blur, pixelate and shot noise. The first corruption of the stream, Gaussian noise, improves little (28.48\% to 27.40\% and 27.18\%) while the noise corruptions right after it improve most. This is consistent with adaptation accumulating along the stream, but corruption type and position in the stream cannot be separated without changing the order, which we did not do.
+
+\subsection{Method-level observations}
+
+\textbf{SAR.} At the default threshold of 0.2, SAR resets its weights after every batch, so it returns the BN-1 error in every corruption (16.08\% on validation) at about three times the BN-1 time. We did not tune the threshold. \textbf{ETA and EATA.} The two give identical errors in every validation corruption (15.83\%, seed 1: 26.0/15.1/14.3/9.3) while ETA takes 0.68 of the EATA time because the Fisher setup is skipped. A diagnostic run (H09; EATA with a measurement hook that does not alter the trajectory, seed 1, $n{=}1000$, 20 batches, reproducing the 16.18\% error of the earlier run) shows why. The $L_2$ ratio of the penalty gradient to the entropy gradient is at most $5.5\times10^{-7}$ (median $2.1\times10^{-7}$); the penalty value is at most $3.0\times10^{-8}$ against a mean entropy loss of 0.114, because after 20 batches the parameters moved only $\lVert\theta-\theta_0\rVert_2{=}0.85$ from the source. The ratio is a few times the 32-bit floating-point resolution, consistent with equal errors. This single-seed diagnostic covers only this short stream; the penalty grows with the parameter displacement and may matter on longer streams. \textbf{EMA-BN.} Its gap to BN-1 is $-22.41$ points at $n{=}1000$, $-16.11$ at $n{=}3000$ on validation, and $-8.46$ on the test stream; with a time constant of about 10 batches, the statistics remain those of the previous corruption after each change. It is better described as sensitive to stream length than as a failed method; whether the gap closes on the full stream was not tested.
+
+\section{Discussion and limitations}
+
+The gain of entropy-based methods over BN-1 is not a single number but a function of stream length. Since BN-1 hardly changes with $n$, the increase comes from the adaptive methods benefiting from longer streams. We cannot separate its cause, because the error profile per batch after a corruption change was not recorded. A fixed transient share, $G(n)=G_\infty-a/n$ fitted to $n{=}1000$ and $3000$, predicts $+0.88$ for TENT and $+1.09$ for ETA at $n{=}6000$, whereas $+1.25$ and $+1.43$ were observed; this three-point check is an indication that a transient share alone is not sufficient, not proof of accumulation. Several pre-registered predictions were missed: the expected shrinkage of the gain with $n$ did not occur, and the EMA-BN gap had the right direction but the wrong magnitude.
+
+Our results sit in tension with the literature. For the full stream with this model and protocol, TENT errors of 20.0--20.7\% against BN-1 errors of 20.4--20.44\% are reported \cite{wang_2022_cotta,marsden_2024_roid,majumdar_2026_condition}, that is, almost no TENT gain; with a fresh model per condition, TENT reaches about 18.6\% \cite{wang_2022_cotta,majumdar_2026_condition}. Our TENT error of 18.67\% at $n{=}3000$ is nearly equal to the reset value, which suggests that accumulation is not yet dominant; the same source reports continual TENT falling behind BN-1 on later corruptions \cite{wang_2022_cotta}, whereas in our test stream TENT is worse than BN-1 only on brightness. Because TENT was not run on the full stream, we cannot tell whether the difference comes from accumulation over longer streams \cite{press_2023_rdumb} or from protocol and implementation details. For ETA there is no tension: its $n{=}3000$ test error of 17.94\% lies in the literature range for EATA (17.9--18.5\%) \cite{marsden_2024_roid,yu_2023_ttabench}, though the ETA=EATA equality was shown only on validation. The practical consequence is that the number of images per corruption, how the subsample is drawn and the seed should be reported, and methods compared only at the same $n$; rankings from single-$n$ evaluations with small differences are fragile, as the sign change of ETA$-$TENT shows. The importance of stream length is implicit in earlier work \cite{zhao_2023_pitfalls,press_2023_rdumb,alfarra_2024_timeconstraints,niu_2022_eata}, and our curve has three points on one dataset, so we offer a measured caution about reporting practice rather than a new phenomenon.
+
+\textbf{Limitations.} One dataset, one architecture and one severity were studied, with library defaults for learning rate and batch size; their interaction with $n$ and the corruption order were not tested. Because all runs were on CPU, TENT, ETA and EMA-BN were run only on subsampled streams ($n\le6000$); the full stream exists only for Source and BN-1 in the replication, so we do not extrapolate to full length. Validation and test corruptions come from the same families. The test stream was used twice (Section~3.3), and the replication gains serve only as unpaired context. Inference rests on three seeds with uncorrected, exploratory $p$-values. SAR and EATA were not rerun on the test stream, and the SAR threshold was not tuned. Source code of the library was not modified; a run-time wrapper fixed one argument mismatch. A few runs slowed by about a factor of two on the laptop CPU; their metrics were unaffected and times are reported as medians. Floating-point results may differ bitwise on a GPU.
+
+\section{Conclusion}
+
+On CIFAR-10-C with WRN-28-10, the gain of TENT and ETA over BN-1 grew with the number of images per corruption over the range studied: on validation from $+0.28$ and $+0.26$ points at $n{=}1000$ to $+1.25$ and $+1.43$ at $n{=}6000$, and on the test stream at $n{=}3000$ to $+1.88$ and $+2.61$. SAR reduced to BN-1, ETA equalled EATA because the Fisher penalty gradient was negligible in short streams, and EMA-BN stayed behind BN-1. Practitioners should not read a gain measured on a subsampled stream as the full-stream result, and should report $n$, subsampling and the number of seeds. The next steps are to run TENT and ETA on the full validation stream, to separate total stream length from per-corruption length through order permutations, and to record the error profile after each corruption change.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Esmanur Balıbey:} Investigation, Formal analysis, Writing -- original draft. \textbf{İlker Yoncacı:} Conceptualization, Supervision, Writing -- review \& editing.
+
+\section*{Data and code availability}
+CIFAR-10-C is public \cite{hendrycks_2019_corruptions} and the pre-trained model comes from RobustBench \cite{croce_2021_robustbench}. The run records, hypothesis cards, queue files, wrapper scripts and the evidence ledger of this study are available at \textbf{[repository link to be added after deposit]}. The compared methods come from the unmodified library \cite{dobler_2025_repo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this manuscript, limited support was obtained from AI tools to improve the language and the coherence of the exposition. AI tools were also used in generating the code of the study; however, all code was developed and adapted by the authors, and all of it was verified and approved by the authors. The scientific content, analysis and original contribution of the work belong entirely to the authors, who take full responsibility for the content.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

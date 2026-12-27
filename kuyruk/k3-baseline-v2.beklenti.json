@@ -1,0 +1,104 @@
+{
+  "_aciklama": "ÖN-KAYIT (2026-12-17, koşumdan önce): k3-baseline. Metrik = 15 (aşama 2: 5) bozulmanın ortalama hata yüzdesi (düşük iyi). Kaynak: notlar/literatur-cipa.md (CoTTA T2, ROID T1, Majumdar T3). Sürekli (continual) kurulum, şiddet 5, batch 200, WRN-28-10 Standard. Alt-örneklem deponun kendi RNG_SEED'e bağlı rastgele seçimidir.",
+  "metrik": "ortalama_hata_yuzde",
+  "yon": "min",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — 4 yöntem kod yolu çalışıyor mu (n=200, gaussian_noise, seed 1)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 100.0,
+          "kaynak": "hata yüzdesi tanımı gereği [0,100]"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 4
+        }
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — 4 yöntem, 5 bozulma (gaussian_noise, defocus_blur, snow, contrast, jpeg_compression; her grup temsilcisi), n=600 (3 batch), seed 1-2",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "baseline_source",
+          "alt": 35.0,
+          "ust": 55.0,
+          "kaynak": "CoTTA T2: Source 15-bozulma ort. 43.5; grup ort. gürültü 70.3 / bulanıklık 44.5 / hava 25.4 / dijital 40.5 (literatur-cipa.md §c); 5 bozulmalı alt-küme ve n=600 örneklem hatası (SE≈1 puan) için geniş"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "baseline_bn1",
+          "alt": 12.0,
+          "ust": 30.0,
+          "kaynak": "CoTTA T2/ROID: BN-1 15-bozulma ort. 20.4; grup ort. gürültü 30.2 / bulanıklık 18.6 / hava 14.6 / dijital 20.9 (literatur-cipa.md §c); alt-küme + örneklem hatası için geniş"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "baseline_bn1",
+          "referans": "baseline_source",
+          "beklenen": "+",
+          "en_az": 10.0
+        },
+        {
+          "tur": "tavan",
+          "varyant": "baseline_tent",
+          "referans": "baseline_bn1",
+          "en_cok": 8.0,
+          "kaynak": "TENT-continual'ın BN-1'e göre en yüksek bildirilen kazancı gürültüde ≈5.5 puan (CoTTA T2 grup ort., literatur-cipa.md §c)"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "baseline_eata",
+          "referans": "baseline_bn1",
+          "en_cok": 8.0,
+          "kaynak": "EATA/SAR makaleleri + CoTTA T2: BN-1'e göre CIFAR-10-C kazancı ≤ ~2.5 puan (15 bozulma); 5 bozulmalık alt-küme için pay"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "baseline_source",
+          "en_cok": 6.0
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "sure_sn",
+          "alt": 1,
+          "ust": 14400
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — Source/BN-1 tam veri (150 000 tahmin, seed 1), TENT/EATA n=1000 × 3 seed; mekanik kurallar. Literatür aralığı kararı replikasyon_kapisi.py'de (Source 43.5±0.10, BN-1 20.4±0.10, TENT 20.0–20.7±1.2, EATA 17.9–18.5±0.5)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 8
+        }
+      ]
+    }
+  },
+  "_aciklama_v2": "2026-12-17 21:40 kullanıcı isteğiyle duraklatma: k3-baseline aşama 1-2 GEÇTİ (sonuclar/beklenti-k3-baseline-asama1/2.md); aşama-3 satırları k3-baseline-v2 olarak yeniden kuruldu. Kurallar DEĞİŞMEDİ (yalnız aşama 3 kullanılır; aşama 1-2 kayıtları arşivde)."
+}

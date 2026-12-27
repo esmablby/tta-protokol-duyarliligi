@@ -1,0 +1,428 @@
+{
+  "cifar10c": {
+    "veri": "cifar10c",
+    "dizin": "<WS>\\data\\CIFAR-10-C",
+    "zaman": "2026-12-17T20:15:03+03:00",
+    "dosya_sayisi": 20,
+    "toplam_bayt": 2918452560,
+    "dosyalar": {
+      "brightness.npy": {
+        "bayt": 153600128,
+        "sha256": "3bb5990e41b0212b62bc0b4385f4f95d68ecb94da627eacba4552381228a17c3"
+      },
+      "contrast.npy": {
+        "bayt": 153600128,
+        "sha256": "cb5e3765f52a172a380ce8c8c3096b78669d2f01f4f6e958ee30729f680bb9fb"
+      },
+      "defocus_blur.npy": {
+        "bayt": 153600128,
+        "sha256": "6140f9954d10d5c606d598ca6e26d5d94a301894e94493035f03182f551b745e"
+      },
+      "elastic_transform.npy": {
+        "bayt": 153600128,
+        "sha256": "664626e48ed03abec17614d2c7a2cf827bc82778e2319573c73a49a99ca0b21a"
+      },
+      "fog.npy": {
+        "bayt": 153600128,
+        "sha256": "48f8f040b3aa25850119400ac2afacf72affdaaa3fcdd5daff425e876f996e50"
+      },
+      "frost.npy": {
+        "bayt": 153600128,
+        "sha256": "8be9ab8d9095b3fb3ebf4dd60f0a83651be115c3ac77c8adc5b3e0d3add5ad8c"
+      },
+      "gaussian_blur.npy": {
+        "bayt": 153600128,
+        "sha256": "704835158ce2e0e1e16b54186b13fd963c0e7338072f430f82bb5a638a055393"
+      },
+      "gaussian_noise.npy": {
+        "bayt": 153600128,
+        "sha256": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1"
+      },
+      "glass_blur.npy": {
+        "bayt": 153600128,
+        "sha256": "ec1586616c585b8f8742dc0003d9bebe07d822ed3c997b6215003d5afd66bdfa"
+      },
+      "impulse_noise.npy": {
+        "bayt": 153600128,
+        "sha256": "9eaebc6e508ebe05382c2631177ca1503f6f3aea68090c509d24506f86b1164f"
+      },
+      "jpeg_compression.npy": {
+        "bayt": 153600128,
+        "sha256": "60bd735b9bba513df1f22adc460942de6ef03f9e5870340464db1fc7e6331d51"
+      },
+      "labels.npy": {
+        "bayt": 50128,
+        "sha256": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+      },
+      "motion_blur.npy": {
+        "bayt": 153600128,
+        "sha256": "34baad18726fabefeb69b5cbedefda41ee7969dbed1562740ef9e1095d5dd954"
+      },
+      "pixelate.npy": {
+        "bayt": 153600128,
+        "sha256": "6657f75ac66c907ad8206248bc1f48bef0dac219a1617f4dfd1b15e46ccf5ac7"
+      },
+      "saturate.npy": {
+        "bayt": 153600128,
+        "sha256": "a26d5ea189fd96181476b22e57ffa826981f95c8482a07c3d177779eb69bc89b"
+      },
+      "shot_noise.npy": {
+        "bayt": 153600128,
+        "sha256": "645936b5a5cf0b72151289c598b61b59429c917b346256e63d399a8c3a5ed078"
+      },
+      "snow.npy": {
+        "bayt": 153600128,
+        "sha256": "84d3fdf8b17e18b7657804321dc13dd260ea1151c9bc91e55e13656e5f5410f2"
+      },
+      "spatter.npy": {
+        "bayt": 153600128,
+        "sha256": "fe2f8637038a1c6e01c46989f5b81b13bf2bd970c66190e080aa1ea7852c1812"
+      },
+      "speckle_noise.npy": {
+        "bayt": 153600128,
+        "sha256": "8ecf435989fa3d5271ef1aebf1be4762ceb194733e114ad82bb58857dc8ce803"
+      },
+      "zoom_blur.npy": {
+        "bayt": 153600128,
+        "sha256": "a3af830b0759addce9ac555f938643f3dcf2b9fef9df7f4479750a568c62006f"
+      }
+    },
+    "ek_bozulmalar_kullanilmaz": [
+      "gaussian_blur",
+      "saturate",
+      "spatter",
+      "speckle_noise"
+    ],
+    "eksik_bozulma": [],
+    "labels_shape": [
+      50000
+    ],
+    "labels_dtype": "uint8",
+    "siddet_bloklari_ozdes": true,
+    "sinif_sayilari_siddet1": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "sinif_min_max_tum_siddetler": [
+      1000,
+      1000
+    ],
+    "dengesizlik_orani": 1.0,
+    "temiz_test_n": 10000,
+    "temiz_train_n": 50000,
+    "etiket_eslesme_siddet_basina": [
+      10000,
+      10000,
+      10000,
+      10000,
+      10000
+    ],
+    "temiz_test_kesisim_train_tam_hash": 0,
+    "temiz_test_ici_tekrar": 0,
+    "bozulma": {
+      "gaussian_noise": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 7.993,
+        "mad_kaydirilmis_s1": 72.601
+      },
+      "shot_noise": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 5.91,
+        "mad_kaydirilmis_s1": 72.438
+      },
+      "impulse_noise": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 1.275,
+        "mad_kaydirilmis_s1": 72.845
+      },
+      "defocus_blur": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 1.38,
+        "mad_kaydirilmis_s1": 71.866
+      },
+      "glass_blur": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 11.172,
+        "mad_kaydirilmis_s1": 72.372
+      },
+      "motion_blur": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 6.971,
+        "mad_kaydirilmis_s1": 71.214
+      },
+      "zoom_blur": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 8.807,
+        "mad_kaydirilmis_s1": 70.856
+      },
+      "snow": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 10.7,
+        "mad_kaydirilmis_s1": 73.34
+      },
+      "frost": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 30.423,
+        "mad_kaydirilmis_s1": 75.495
+      },
+      "fog": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 10.804,
+        "mad_kaydirilmis_s1": 66.856
+      },
+      "brightness": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 10.023,
+        "mad_kaydirilmis_s1": 73.02
+      },
+      "contrast": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 10.652,
+        "mad_kaydirilmis_s1": 66.624
+      },
+      "elastic_transform": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 21.868,
+        "mad_kaydirilmis_s1": 71.358
+      },
+      "pixelate": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 1.789,
+        "mad_kaydirilmis_s1": 72.115
+      },
+      "jpeg_compression": {
+        "shape": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "dtype": "uint8",
+        "kesisim_train_tam_hash": 0,
+        "temiz_test_ile_ozdes_siddet_basina": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mad_hizali_s1": 5.398,
+        "mad_kaydirilmis_s1": 72.211
+      }
+    },
+    "kapi": {
+      "K1_15_bozulma_var": true,
+      "K1_sekil_dtype": true,
+      "K1_labels_50000": true,
+      "K1b_sinif_basina_10000_bolu_C": true,
+      "K2_etiket_eslesme_10000": true,
+      "K2b_hizalama": true,
+      "K4_bozulmus_kesisim_train_0": true
+    },
+    "kapi_gecti": true
+  }
+}

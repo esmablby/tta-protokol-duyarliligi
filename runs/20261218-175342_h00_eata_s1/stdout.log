@@ -1,0 +1,1 @@
+# 2026-12-18T17:53:42 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\rakip_kos.py' --kok '<WS>' --yontem eata --seed 1 --n 600 --bozulmalar speckle_noise,gaussian_blur --out '<WS>\runs\20261218-175342_h00_eata_s1/metrics.json'

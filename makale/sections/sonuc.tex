@@ -1,0 +1,11 @@
+\section{Sonuç}\label{sec:sonuc}
+
+Sürekli TTA'da entropi tabanlı yöntemlerin BN-1'e göre kazancının bozulma başına görüntü sayısına bağlı olup olmadığı CIFAR-10-C ve WRN-28-10 üzerinde, rakip kod değiştirilmeden ve ön-kayıtlı kartlarla sınandı. İncelenen kurulumda yanıt olumludur. Doğrulama bölgesinde TENT ve ETA'nın kazancı $n{=}1000$'den $6000$'e uzanan üç noktada her adımda büyüdü ve $n{=}6000$'de sırasıyla $+1.25$ ile $+1.43$ puana ulaştı. Test akışında $n{=}3000$ kazancı (TENT $+1.88$, ETA $+2.61$) replikasyondaki eşleşmemiş $n{=}1000$ değerlerinin ($+0.69$, $+1.17$) üstündedir; ETA'nın 17.94\%'lük hatası literatürdeki EATA aralığına girer.
+
+ETA ile EATA doğrulamada aynı hatayı verdi (Fisher cezasının gradyanı entropi gradyanının $10^{-6}$ katından küçüktü), SAR varsayılan sıfırlama eşiğinde BN-1'e indirgendi ve EMA-BN denenen her akış uzunluğunda BN-1'in gerisinde kaldı. ETA ile TENT arasındaki fark test akışında anlamlı olmadığından iki yöntem arasında sıralama önerilmez.
+
+Uygulayıcı için: alt-örnekli bir değerlendirmeden gelen TTA kazancı, aynı protokolün tam akış sonucu yerine okunmamalıdır. Bozulma başına görüntü sayısı, alt-örneğin seçimi ve seed sayısı raporlandığında çalışmaların sayıları yan yana konabilir. Bulgular tek veri seti, tek mimari ve tek şiddetle sınırlıdır (Bölüm~\ref{sec:sinirlilik}).
+
+\subsection{Gelecek Çalışmalar}
+
+İlk adım, TENT ve ETA'yı doğrulama bölgesinde tam akışta ($n{=}10000$) koşmaktır; bu, kazancın $n$ ile tekdüze artıp artmadığını ve literatürle gerilimi (Bölüm~\ref{sec:tartisma}) doğrudan sınar. Sonra toplam akış uzunluğunu bozulma başına uzunluktan ayıran tasarımlar (bozulma sırası permütasyonu, tekrarlı akış), bozulma değişiminden sonra batch başına hata profili ve çökme rejimiyle \cite{press_2023_rdumb} aynı eksende ölçüm gelir. ETA ile EATA eşitliğinin daha uzun akışlarda sürüp sürmediğini sınamak, analizi başka veri setlerine ve mimarilere taşımak ve SAR'ın sıfırlama eşiğini doğrulama bölgesinde ayarlamak açık işlerdir.

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261222-134927_h02c_bn1_s1",
+  "varyant": "h02c_bn1",
+  "seed": "1",
+  "etiket": "norm_test n=200 a1",
+  "ebeveyn": null,
+  "hipotez": "H02c",
+  "kuyruk": "k4-r2a",
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "norm_test",
+    "--seed",
+    "1",
+    "--n",
+    "200",
+    "--bozulmalar",
+    "speckle_noise",
+    "--out",
+    "<WS>\\runs\\20261222-134927_h02c_bn1_s1/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-22T13:49:27",
+  "makine": "DESKTOP-6J4QOIV"
+}

@@ -1,0 +1,2 @@
+# 2026-12-23T10:40:56 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\rakip_kos.py' --kok '<WS>' --yontem tent --seed 1 --n 600 --bozulmalar speckle_noise,gaussian_blur --ek 'OPTIM.STEPS 2' --out '<WS>\runs\20261223-104056_h06_tent2_s1/metrics.json'
+{"ortalama_hata_yuzde": 22.25, "n_bozulma": 2, "n_ornek_toplam": 1200, "sure_sn": 694.6}

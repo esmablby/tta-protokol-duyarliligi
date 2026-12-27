@@ -1,0 +1,30 @@
+{
+  "run_id": "20261225-161531_h08_bn1_s3",
+  "varyant": "h08_bn1",
+  "seed": "3",
+  "etiket": "norm_test n=3000 a3",
+  "ebeveyn": null,
+  "hipotez": "H08",
+  "kuyruk": "k5-test-v2",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>\\env\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "<WS>\\scripts\\rakip_kos.py",
+    "--kok",
+    "<WS>",
+    "--yontem",
+    "norm_test",
+    "--seed",
+    "3",
+    "--n",
+    "3000",
+    "--out",
+    "<WS>\\runs\\20261225-161531_h08_bn1_s3/metrics.json"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-25T16:15:31",
+  "makine": "DESKTOP-6J4QOIV"
+}

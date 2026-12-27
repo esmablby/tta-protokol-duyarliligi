@@ -1,0 +1,79 @@
+{
+    "asama":  {
+                  "2":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN: H00 ön-uçuşu (k4-r1-v2 a2) ile aynı kod yolu",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h02c_bn1"
+                                             },
+                                             {
+                                                 "referans":  "h02c_bn1",
+                                                 "kaynak":  "H02b/H02c: EMA\u0027nın BN-1\u0027den \u003e3 puan iyi olması beklenmiyor",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h02c_bnema"
+                                             }
+                                         ],
+                            "aciklama":  "ÖN-UÇUŞ n=600, 2 bozulma, seed 1-2"
+                        },
+                  "1":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "ust":  100,
+                                                 "kaynak":  "tanım",
+                                                 "alt":  0,
+                                                 "tur":  "aralik"
+                                             },
+                                             {
+                                                 "n":  2,
+                                                 "tur":  "min_kosum"
+                                             }
+                                         ],
+                            "aciklama":  "DUMAN"
+                        },
+                  "3":  {
+                            "kurallar":  [
+                                             {
+                                                 "tur":  "sonlu"
+                                             },
+                                             {
+                                                 "tur":  "farkli_seedler_farkli"
+                                             },
+                                             {
+                                                 "n":  6,
+                                                 "tur":  "min_kosum"
+                                             },
+                                             {
+                                                 "ust":  35,
+                                                 "kaynak":  "TAHMİN",
+                                                 "alt":  8,
+                                                 "tur":  "aralik",
+                                                 "varyant":  "h02c_bn1"
+                                             },
+                                             {
+                                                 "referans":  "h02c_bn1",
+                                                 "kaynak":  "H02c kırmızı bayrak (kartta eşik 0.5 iyi; mekanik kapıda geniş)",
+                                                 "en_cok":  3,
+                                                 "tur":  "tavan",
+                                                 "varyant":  "h02c_bnema"
+                                             }
+                                         ],
+                            "aciklama":  "TAM: 2 yöntem × 3 seed, n=3000, 4 doğrulama bozulması"
+                        }
+              },
+    "metrik":  "ortalama_hata_yuzde",
+    "yon":  "min",
+    "_aciklama":  "ÖN-KAYIT (2026-12-22 13:49, koşumdan önce): k4-r2a = H02c (EMA-BN akış uzunluğu). Metrik = 4 doğrulama bozulması ort. hata % (düşük iyi). Aralıklar K3/H00 sonuçlarından çıkarılmış geniş TAHMİNLERDİR (kaynaklı değil). Test akışı kilitli."
+}

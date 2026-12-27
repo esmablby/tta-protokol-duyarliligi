@@ -1,0 +1,1 @@
+# 2026-12-24T17:15:34 $ '<WS>\env\.venv\Scripts\python.exe' -X utf8 '<WS>\scripts\rakip_kos.py' --kok '<WS>' --yontem tent --seed 1 --n 3000 --out '<WS>\runs\20261224-171534_h08_tent_s1/metrics.json'
