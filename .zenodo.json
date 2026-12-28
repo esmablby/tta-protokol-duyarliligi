@@ -1,0 +1,12 @@
+{
+  "title": "Code, pre-registration cards and run records for: Test-time adaptation gain depends on stream length (CIFAR-10-C)",
+  "upload_type": "software",
+  "description": "Code, pre-registered hypothesis cards, stamped run records and manuscript sources for a pre-registered sensitivity analysis of test-time adaptation (BN-1, TENT, EATA/ETA, SAR, EMA-BN) on CIFAR-10-C as a function of stream length. The comparison uses the unmodified code of an open benchmark library (mariodoebler/test-time-adaptation, commit 8b2ed63255d906b6b0afaefc6ae630b9ec4bdaa1, MIT).",
+  "creators": [
+    {"name": "Balıbey, Esmanur", "affiliation": "Ostim Technical University"},
+    {"name": "Yoncacı, İlker", "affiliation": "Ostim Technical University"}
+  ],
+  "license": "MIT",
+  "keywords": ["test-time adaptation", "distribution shift", "CIFAR-10-C", "pre-registration", "reproducibility"],
+  "access_right": "open"
+}
